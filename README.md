@@ -4,7 +4,7 @@ This repository contains reproduction code, input files, and certificate checks 
 
 - [Download the reproducibility ZIP (v1.0.2)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip). Use this attachment, not GitHub’s generated source archive.
 - [Release notes and fingerprints](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2).
-- [Read detailed proofs (Theorems 2, 7, and 8)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/e5c4bd8ec307806a125fd1b952c530eb97f6b386/Proof_Notes.md).
+- [Read detailed proofs (Theorems 2, 3, 7, and 8)](Proof_Notes.md).
 
 ## Start with one offer
 
@@ -14,7 +14,7 @@ In §VII-C, six paths suffice to reject a 1,800 kW reserve offer from a 20-batte
 python -I -S -B -X utf8 extra/sixnine/check_sixnine.py
 ~~~
 
-The check rejects 1,800 kW, verifies a 1,775 kW offer on the 25 kW grid, and recovers the continuous ceiling of 17367599/9650 kW. The input matches a library in the original 36-library replay; the certificate and deletion policies were reconstructed independently. This example checks one synthetic case, not the full cohort or the field data.
+The check rejects 1,800 kW, verifies a 1,775 kW offer on the 25 kW grid, and recovers the continuous ceiling of 17367599/9650 kW. The input matches a library in the separate two-period, discharge-only 36-library replay; the certificate and deletion policies were reconstructed independently. This example checks one synthetic case, not the full cohort or the field data.
 
 ## Find a result in the paper
 
@@ -23,7 +23,9 @@ The check rejects 1,800 kW, verifies a 1,775 kW offer on the 25 kW grid, and rec
 | Theorems 2, 3, 7, and 8 | Use the [proof reading guide](#reading-the-proofs) below. |
 | §V, 32-leaf case for Proposition 1 | Run `python -I -S -B -X utf8 delta/section_v/verify_section_v.py`. This is the pre-dispatch message test, not the timing sweep in Fig. 1(b). |
 | Fig. 1, command resolution (§VI-E) and notice (§VII-B) | See `extended/figures/` in the ZIP for rendering and numerical checks. |
-| §VII-C, Table I and the 108- and 36-library studies | See the [validation report](VALIDATION.md#executable-coverage) for the separate cohorts and what was compared. |
+| §VII-C, Table I: 108 libraries | [Redispatch or reassess the offer?](Proof_Notes.md#redispatch-or-reassess-the-offer-section-vii-c) See also the [validation report](VALIDATION.md#executable-coverage). |
+| §VII-C, 36-library three-action replay | [How this relates to Theorem 3](Proof_Notes.md#how-this-relates-to-the-experiments). |
+| §VII-C, separate 36-library two-period, discharge-only replay | See [Start with one offer](#start-with-one-offer) for the six- versus nine-path example. |
 | §VII-C, Fig. 2: 50 batteries, three versus five paths | See `extended/figures/`. This is a separate case from the 20-battery example above. |
 | §VII-D/E, WILLBES1 and the Australian holdout | See the [source checks](VALIDATION.md#source-and-rendering-checks) and [data sources](DATA_SOURCES.md). The screened 0/492 tie does not establish a notice benefit. |
 
@@ -31,10 +33,10 @@ The check rejects 1,800 kW, verifies a 1,775 kW offer on the 25 kW grid, and rec
 
 Start with the repair lemma in §II-A. It connects the linear charge–discharge representation to physical dispatch at the lower edge of the tracking band. The key invariant is that repaired stocks and remaining charge allowance passed to each child are no smaller than in the relaxed policy. Lemma 3 then projects onto the common first action, rather than fitting a different first action to each path.
 
-- **Theorem 2 (§IV-C):** Follow the elimination of the common scalar split and the leaf paths supporting the resulting inequalities. The upper count and the construction attaining it are separate arguments. In the latter, look for the feasible policy after deleting any one leaf. [Detailed proof](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/e5c4bd8ec307806a125fd1b952c530eb97f6b386/Proof_Notes.md#theorem-2-two-batteries-and-arbitrary-depth). In the ZIP, see `audit_map.md` (`t2_historical`, `t2_independent`).
-- **Theorem 3 (§IV-D):** The second action reveals which battery can receive charge; the last action reveals which battery must deliver. The receiver–target pairs give the construction that attains the bound. Follow both single-deletion cases. Finite checks: `base/proof/check_T3_exact.py`.
-- **Theorem 7 (§VI-C):** Start from the subset rows for integer first commands with a fixed total, then follow the deletion witnesses, parity restriction, and counting argument. [Detailed proof](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/e5c4bd8ec307806a125fd1b952c530eb97f6b386/Proof_Notes.md#theorem-7-parity-witnesses-for-two-period-integer-commands). The ZIP includes `base/proof/check_T7_exact.py` for attainability witnesses and `supplement/check_parity_count.py` for finite counting checks.
-- **Theorem 8 (§VI-D):** The terminal guarantee fixes the first-period total. [Detailed proof and worked example](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/e5c4bd8ec307806a125fd1b952c530eb97f6b386/Proof_Notes.md#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total). The ZIP’s `audit_map.md` points to `extra/check_bounded.py` for finite checks.
+- **Theorem 2 (§IV-C):** Follow the elimination of the common scalar split and the leaf paths supporting the resulting inequalities. The upper count and the construction attaining it are separate arguments. In the latter, look for the feasible policy after deleting any one leaf. [Detailed proof](Proof_Notes.md#theorem-2-two-batteries-and-arbitrary-depth). In the ZIP, see `audit_map.md` (`t2_historical`, `t2_independent`).
+- **Theorem 3 (§IV-D):** The second action reveals which battery can receive charge; the last action reveals which battery must deliver. The receiver–target pairs give the construction that attains the bound. Follow both single-deletion cases. [Detailed proof](Proof_Notes.md#theorem-3-the-sharp-three-stage-bound). Finite checks: `base/proof/check_T3_exact.py`.
+- **Theorem 7 (§VI-C):** Start from the subset rows for integer first commands with a fixed total, then follow the deletion witnesses, parity restriction, and counting argument. [Detailed proof](Proof_Notes.md#theorem-7-parity-witnesses-for-two-period-integer-commands). The ZIP includes `base/proof/check_T7_exact.py` for attainability witnesses and `supplement/check_parity_count.py` for finite counting checks.
+- **Theorem 8 (§VI-D):** The terminal guarantee fixes the first-period total. [Detailed proof and worked example](Proof_Notes.md#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total). The ZIP’s `audit_map.md` points to `extra/check_bounded.py` for finite checks.
 
 These finite checks supplement the proofs in the paper; they do not replace them.
 

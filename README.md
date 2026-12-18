@@ -1,6 +1,6 @@
 # Certifying Fixed Reserve Offers for Battery Fleets in Virtual Power Plants
 
-This repository contains reproduction code, input files, and certificate checks for the paper. [Download the frozen reproduction archive](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.0), or start with the result you want to check below. The manuscript is supplied separately.
+This repository contains reproduction code, input files, and certificate checks for the paper. [Download the frozen reproduction archive](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.1), or start with the result you want to check below. The manuscript is supplied separately. Choose the ZIP attached to Release v1.0.1, not a branch snapshot or a generated Source code archive.
 
 ## Start with one offer
 
@@ -55,4 +55,5 @@ python -I -B -X utf8 verify_r85.py --mode full --out ../full-results
 
 The first command uses only the standard library. For the second and third commands, use an isolated Python 3.12 environment. Add `--raw-aemo` and a new output directory to reconstruct the extracts from the public AEMO archives. That option needs network access. Results are written to `report.md`, `report.json`, and `logs/`. The ZIP's `audit_map.md` maps the paper's results to check IDs and inputs.
 
-Released ZIP SHA-256: `e31e4b4185bcc1f5c22595c56267a918054e2ec909fce08fcdab668278816ae1`. The archive also records the fingerprint of the matching manuscript PDF; pass `--paper <path>` to check a separately supplied copy.
+Released ZIP SHA-256: `e7cf4f6f7a2601a42b81968c4e8ebc53d89d9e84afa6e51c722cdc1b5e6eda9d`. The archive also records the fingerprint of the matching manuscript PDF; pass `--paper <path>` to check a separately supplied copy.
+

@@ -3,6 +3,7 @@
 Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Power Plants*. These notes expand selected steps of the manuscript proofs; they do not change any assumption, result, or experiment. The submitted manuscript and the [v1.0.2 reproducibility release](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) are unchanged. The release attachment and its checksums remain the reference for reproducibility. The finite checks cited below illustrate or verify particular instances, not the general theorems.
 
 - [Theorem 2, Section IV-C: two batteries and arbitrary depth](#theorem-2-two-batteries-and-arbitrary-depth)
+- [Theorem 3, Section IV-D: the sharp three-stage bound](#theorem-3-the-sharp-three-stage-bound)
 - [Theorem 7, Section VI-C: parity witnesses for integer commands](#theorem-7-parity-witnesses-for-two-period-integer-commands)
 - [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
 
@@ -200,6 +201,96 @@ python -I -S -B -X utf8 base/proof/check_T2_exact.py
 ```
 
 Compare the first command’s JSON output with `base/historical/sharp/receipt.json`. The second checks 96 parameter fixtures, including 1,608 single-leaf deletion policies.
+
+## Theorem 3: the sharp three-stage bound
+
+This expands Section IV-D. First dispatch the fleet without knowing the continuation. At the second action, learn which unit $k$ can receive charge; at the third, learn which unit $j$ has the large discharge rating. The claim is $K_n(3)=n^2$ for $n\ge2$ and arbitrary fixed $0<r_i<1$, with local charging caps and either no path cap or a prescribed $B>0$. A core rejects the bid but becomes feasible after deleting any one of its leaves. Deletion preserves the histories, action times, and limits of all retained paths.
+
+### Upper bound: at most two levels of $n$ choices
+
+**Exact lower-edge repair.** Write the device exchange as $p_i=d_i-c_i$, temporarily allowing simultaneous nonnegative charge and discharge within the ratings. A relaxed node requires net export at least its lower edge $g\ge0$, has stock increment $r_ic_i-d_i$, and debits $\sum_i c_i$ from the charge allowance. If physical incoming stocks and balance dominate the relaxed ones, cancel $\min(c_i,d_i)$ from both actions on each unit. This leaves export unchanged, raises the post-stock by an additional $(1-r_i)\min(c_i,d_i)$, and lowers the charge debit. Trim each remaining charge so that it does not overflow $U_i$; the resulting stock is the smaller of $U_i$ and the untrimmed value, both at least the relaxed post-stock. After trimming, gross discharge $D$ and gross charge $C'$ satisfy $D-C'\ge g$. If $D>0$, multiply each discharge by $(g+C')/D$; if $D=0$, then $g=C'=0$. This gives exact export $g$. Any still-discharging unit was not charging, so the reduction raises its stock toward, but not beyond, its incoming stock. The repaired post-stocks and remaining balance still dominate the relaxed values. Apply this at each retained history, copying the same repaired state to all its children. Conversely, a physical exact-export action gives a relaxed action by taking the positive and negative parts of $p_i$.
+
+**Convexity with the first action fixed.** For a nonempty selection of paths through one child of a first history with fixed incoming state $(x,b)$, collect the relaxed constraints on those paths and their shared first action. At the first action also impose
+
+$$
+\sum_i p_i=g,\qquad p_i=d_i-c_i,\qquad p_i\ge (x_i-U_i)/r_i.
+$$
+
+The last inequality prevents overflow after cancellation at the first action: for $p_i<0$ the physical stock is $x_i-r_ip_i$, and for $p_i\ge0$ it cannot exceed $x_i$. The feasible set of first exchanges $p$ is a convex projection of these linear constraints, and it is **exactly** the set of physical first exchanges that extend to the selected paths. A physical continuation supplies a relaxed witness. In the reverse direction cancel simultaneous charge and discharge at the first action; the physical post-stocks dominate the feasible relaxed post-stocks and are below their ceilings. There is no trim or export rescaling at the first action, so $p$ stays fixed. The physical remaining balance also dominates. Repair below the first action as above. In particular, fixing $p$ fixes the physical stocks and remaining allowance passed to every child, even when the projected sets use different relaxed witnesses.
+
+**Induction.** Consider a rejected tree of height at most $h$. An infeasible one-action tree already gives a one-leaf witness. If the first observations split the tree into a forest, feasibility can be tested separately at each observed root; take a failing one. A first action infeasible by itself likewise gives a one-leaf witness. Otherwise, for $h\ge2$, at each child take the projections for all its nonempty restrictions of at most $n^{h-2}$ leaves. If these projections shared a first exchange, each such restriction would be feasible from the same physical child state. By induction each full child would then be feasible: any infeasible child would have a witness of at most $n^{h-2}$ leaves. Combining the child policies with the shared first action would make the full tree feasible. The intersection is therefore empty. Helly's theorem in the affine hyperplane $\sum_i p_i=g$, of dimension $n-1$, selects at most $n$ projections with empty intersection. The union of the selected restrictions contains at most $n\cdot n^{h-2}$ leaves and is infeasible, since a policy on that union would give a first exchange in all the selected projections. A core cannot have a proper infeasible restriction. At $h=3$, this gives $K_n(3)\le n^2$.
+
+### Sharpness: a tree with $n^2$ indispensable leaves
+
+All actions last one hour, with stock ceilings $4$ MWh and a $4$ MW test bid. Write
+
+$$
+0<\tau\le \frac1{4n},\qquad g=\frac{(n-1)\tau}{2},\qquad
+h_i=\frac{r_i}{1-r_i},\qquad L_0=1+\sum_i h_i,\qquad
+\epsilon=\frac{\tau\min_i r_i}{4L_0}.
+$$
+
+If a path cap is prescribed, choose $\tau$ small enough that $2(n-1)\tau\le B$. Initially each unit holds $2-\epsilon/n$. The common positive lower-edge calls at the test bid are $n\tau$, $g$, and $9/4$; at another bid they scale with the bid. We can use exact lower edges by the repair argument. The limits and observation structure at the test bid are:
+
+| Action | What is known | Allowed exchanges |
+| --- | --- | --- |
+| First | Neither $k$ nor $j$ | Each unit can discharge up to $2\tau$; no charging. |
+| Second | Receiver $k$ | Unit $k$ may charge up to $4g$ but not discharge. Each other unit may discharge up to $2\tau$ but not charge. The gross-charge cap is $4g$. |
+| Third | Receiver $k$ and named unit $j$ | No charging; unit $j$ can discharge up to $4$, and every other unit up to $(9/4-t_{kj})/(n-1)$. |
+
+The $n$ choices at each of the last two actions give $n^2$ leaves $(k,j)$. Define the terminal thresholds by
+
+$$
+t_{kj}=2-2\tau\quad(j\ne k),\qquad t_{kk}=2-\tau+r_k g.
+$$
+
+The $n-1$ small ratings at terminal $(k,j)$ sum to $9/4-t_{kj}$. Thus the named unit must enter that terminal with stock at least $t_{kj}$. This necessity holds regardless of how its helpers divide their discharges. The ratings are nonnegative: $t_{kj}<9/4$ because $g<1/8$ and $r_k<1$. Each small rating is at most $(1/4+2\tau)/(n-1)\le1/2$.
+
+**Why the full tree rejects.** Let $w_i$ be the deviation of the post-first-action stock from $s^*=2-\tau$. Since the first action discharges $n\tau$ in total and cannot charge, $\sum_i w_i=-\epsilon$. At the second action on branch $k$, weight the receiver stock by $1/r_k$ and all donor stocks by one. If the donors deliver $D$ and the receiver charges $C$, this weighted sum decreases by $D-C=g$. The threshold vector $(t_{k1},\dots,t_{kn})$ has the same weighted decrease from the reference vector $(s^*,\dots,s^*)$: the donors lose $(n-1)\tau=2g$ and the weighted receiver gains $g$. Since the $n$ intact terminal children all inherit the same second-action stocks, each component must reach its threshold. Consequently
+
+$$
+\frac{w_k}{r_k}+\sum_{i\ne k} w_i\ge0
+\quad\Longleftrightarrow\quad w_k\ge h_k\epsilon.
+$$
+
+The full tree imposes this for every $k$, contradicting $\sum_iw_i=-\epsilon$.
+
+**Why every single deletion passes.** Remove $(k,j)$ and choose a new common first action with
+
+$$
+w_i=h_i\epsilon\ (i\ne k),\qquad w_k=(h_k-L_0)\epsilon,
+\qquad p_i=\tau-\epsilon/n-w_i.
+$$
+
+These deviations sum to $-\epsilon$, so the first-action discharges sum to $n\tau$ and leave stocks $s^*+w_i$. At second-action branch $b$, start by discharging $\tau+w_i$ from every donor $i\ne b$. Charge receiver $b$ by the total donor discharge minus $g$, namely $g+\sum_{i\ne b}w_i$. Each donor reaches $2-2\tau$. The receiver's deviation from $t_{bb}$ is
+
+$$
+w_b+r_b\sum_{i\ne b}w_i
+=(1-r_b)w_b-r_b\epsilon.
+$$
+
+This is zero for $b\ne k$ and equals $-(1-r_k)L_0\epsilon$ for $b=k$. Thus only branch $k$ needs attention:
+
+- **Deleted leaf names the receiver ($j=k$).** Leave the second action unchanged. The only stock below its named threshold is receiver $k$'s, and its high-demand terminal is the one deleted.
+- **Deleted leaf names a donor ($j\ne k$).** On branch $k$ alone, increase donor $j$'s discharge and receiver $k$'s charge by the same amount $\Delta=L_0\epsilon/h_k$. The net call stays $g$. Receiver $k$ gains $r_k\Delta=(1-r_k)L_0\epsilon$, exactly eliminating the deficit. Only donor $j$ drops below its named threshold, and its high-demand terminal has been deleted.
+
+These are one first dispatch for the entire retained tree and one second dispatch per observed receiver branch, not separate second dispatches for different future $j$.
+
+**Physical bounds and terminal dispatch.** The parameter choice gives $|w_i|\le L_0\epsilon\le\tau/4$ and $\Delta=(\tau/4)(\min_i r_i/r_k)(1-r_k)\le\tau/4$. Thus first discharges and second-action donor discharges, including the adjusted donor, all lie in $[\tau/2,3\tau/2]\subset[0,2\tau]$. With $n-1$ donors, their total lies in $[g,3g]$, so the receiver charge lies in $[0,2g]$. It meets both the local cap $4g$ and, when present, the path cap $B$. No other action charges. Stocks before and after the first two actions are at least $2-\epsilon/n-3\tau>1$, since a device discharges at most $3\tau$ across those actions; they are at most $2+2g<4$. At a retained terminal $(b,i)$, dispatch $t_{bi}$ from the named unit and its small rating from every other unit. The named unit has the required stock and its rating is $4$; the other units each have stock above $1$ and need at most $1/2$. The total is exactly $9/4$, no stock goes negative, and discharging cannot overflow a ceiling.
+
+Every single deletion therefore passes, and every smaller restriction inherits a feasible policy. Together with full-tree rejection, this proves that the constructed tree is a core of size $n^2$. The count concerns how many paths a fixed-bid rejection can require, not the size of any capacity loss.
+
+### Reproduce finite checks
+
+From the extracted v1.0.2 ZIP root, use the Section IV-D entries in `audit_map.md`:
+
+| Audit entry | Run |
+| --- | --- |
+| `t3_historical` | `python -I -S -B -X utf8 base/historical/n3/common_profile.py --exact-only` |
+| `t3_independent` | `python -I -S -B -X utf8 base/proof/check_T3_exact.py` |
+| `t3_named_witnesses` | `python -I -S -B -X utf8 extra/theorem3/check_theorem3_witnesses.py` |
+
+The first check replays 27 exact rejections and 1,152 single deletions. The second covers 33 fixtures and 2,352 deletions. The last gives fully named rational examples for two and three batteries. They check finite instances; the arbitrary-fleet bound and sharpness follow from the arguments above, not from the scripts.
 
 ## Theorem 7: parity witnesses for two-period integer commands
 

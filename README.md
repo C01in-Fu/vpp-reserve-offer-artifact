@@ -10,7 +10,7 @@ In §VII-C, six paths suffice to reject a 1,800 kW reserve offer from a 20-batte
 python -I -S -B -X utf8 extra/sixnine/check_sixnine.py
 ~~~
 
-The check rejects 1,800 kW, verifies a 1,775 kW offer on the 25 kW grid, and recovers the continuous ceiling of 17367599/9650 kW. The input matches a library in the original 36-library replay; the certificate and deletion policies were reconstructed independently.
+The check rejects 1,800 kW, verifies a 1,775 kW offer on the 25 kW grid, and recovers the continuous ceiling of 17367599/9650 kW. The input matches a library in the original 36-library replay; the certificate and deletion policies were reconstructed independently. This example checks one synthetic case, not the full cohort or the field data.
 
 ## Find a result in the paper
 
@@ -33,6 +33,18 @@ Start with the repair lemma in §II-A. It connects the linear charge–discharge
 
 These finite checks supplement the proofs in the paper; they do not replace them.
 
+## Check the field holdout
+
+To reproduce the two screened counts in §VII-E from the included AEMO extracts, use the standard library:
+
+~~~sh
+cd base/holdout
+python -I -S -B -X utf8 check.py
+cd ../..
+~~~
+
+The 6-hour and 1-hour screens both return 0/492. This checks the calculation on the extracted records. It does not establish a notice effect. Use the source option below to rebuild the extracts from the original public reports.
+
 ## Run more checks
 
 ~~~sh
@@ -43,4 +55,4 @@ python -I -B -X utf8 verify_r85.py --mode full --out ../full-results
 
 The first command uses only the standard library. For the second and third commands, use an isolated Python 3.12 environment. Add `--raw-aemo` and a new output directory to reconstruct the extracts from the public AEMO archives. That option needs network access. Results are written to `report.md`, `report.json`, and `logs/`. The ZIP's `audit_map.md` maps the paper's results to check IDs and inputs.
 
-Archive SHA-256: `05bb986d032a4d8620499aae1ee25962a2fcc09284e4068bc59f2f3186577c95`. The archive also records the fingerprint of the matching manuscript PDF; pass `--paper <path>` to check a separately supplied copy.
+Archive SHA-256: `ad5e8b93a38e4ce8dfc80ad00341f5ce46700e87acb06c248400a03afe9807b0`. The archive also records the fingerprint of the matching manuscript PDF; pass `--paper <path>` to check a separately supplied copy.

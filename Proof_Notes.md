@@ -2,11 +2,16 @@
 
 Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Power Plants*. These notes expand selected steps of the manuscript proofs; they do not change any assumption, result, or experiment. The submitted manuscript and the [v1.0.2 reproducibility release](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) are unchanged. The release attachment and its checksums remain the reference for reproducibility. The finite checks cited below illustrate or verify particular instances, not the general theorems.
 
+- [What a rejection core adds](#what-a-rejection-core-adds)
 - [Theorem 2, Section IV-C: two batteries and arbitrary depth](#theorem-2-two-batteries-and-arbitrary-depth)
 - [Theorem 3, Section IV-D: the sharp three-stage bound](#theorem-3-the-sharp-three-stage-bound)
 - [Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)
 - [Theorem 7, Section VI-C: parity witnesses for integer commands](#theorem-7-parity-witnesses-for-two-period-integer-commands)
 - [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
+
+## What a rejection core adds
+
+[Exact aggregation](https://doi.org/10.1109/TSG.2022.3179998) characterizes feasible aggregate operation, and [adjustable robust optimization](https://doi.org/10.1287/ijoc.2022.0086) allows decisions to adapt to information as it is revealed. [Essential sets](https://arxiv.org/abs/1910.07672) ask which scenarios determine an optimization result. An exact full-tree solve can already determine whether a given offer can be delivered. Here the offer and observation tree are fixed: which complete paths still rule out that offer when dispatch is reoptimized on the retained tree? The restriction preserves the original observed histories on those paths. A core is inclusion-minimal: removing any one of its paths restores feasibility on the remaining paths of that core. It need not be the smallest core by cardinality or preserve the exact continuous capacity. Theorems 2 and 3 bound the worst-case sizes of these cores under their stated storage assumptions and give matching constructions.
 
 ## Theorem 2: two batteries and arbitrary depth
 
@@ -306,6 +311,14 @@ The first check replays 27 exact rejections and 1,152 single deletions. The seco
 When a proposed dispatch fails, should the operator change the dispatch or reconsider the reserve offer? To tell, first check whether the proposed first dispatch can be extended to the full library. If it cannot, allow a different first dispatch but keep the offer fixed. In 50 of the 108 synthetic scenario libraries, the first dispatch selected on the reduced library had no feasible continuation across the full library. In 31 of those cases, a different allocation across the batteries kept the offered capacity feasible. In the other 19, no policy using only the information available at each decision could deliver that capacity on the modeled tree.
 
 This distinction helps an operator avoid cutting a deliverable offer or committing to one that cannot be met under the modeled conditions. Rejection calls for reassessing the offer; it does not say how much capacity to cut. The replay illustrates the decision at the aggregate delivery point. It does not certify feeder security or measure reductions in delivery failures at real sites. See Table I and the `r54_frozen` entry in the ZIP’s `audit_map.md` for the archived panel results.
+
+### A small capacity gap can change the offer step
+
+In the separate two-period, discharge-only replay in Section VII-C, six paths suffice to reject a 1,800 kW offer from a 20-battery fleet; nine are necessary and sufficient to preserve its exact continuous ceiling. The ceiling is $17367599/9650$ kW, just 0.249 kW (about 0.014%) below the offer. On the study’s 25 kW offer grid, the highest feasible offer is 1,775 kW. That is a difference of one offer step, not a 25 kW physical shortfall. This synthetic example shows what can happen near a grid threshold; it does not establish how often this occurs in service. The released ZIP verifies the case with `extra/sixnine/check_sixnine.py`.
+
+### What the timing comparison measures
+
+On the 96-path libraries in Table I, the full-tree solve took 156 ms at the median and 380 ms at the 95th percentile. The repair procedure with full scans took 57 and 376 ms, respectively. These are timings for the two dispatch workflows, not for extracting or independently checking a certificate. The full-tree solve decides feasibility. After a rejection, a core identifies which complete paths already suffice to rule out the offer together, even when dispatch is reoptimized. That is useful for diagnosing the rejection even when the full solve is already fast enough.
 
 ## Theorem 7: parity witnesses for two-period integer commands
 

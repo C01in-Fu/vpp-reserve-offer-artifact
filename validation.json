@@ -11,7 +11,7 @@
     "raw_willbes1",
     "raw_holdout"
   ],
-  "manuscript_sha256": "38d6135ae471c8d29e7b5f19fae41022851ad421c785fc863791eae21e91198d",
+  "manuscript_sha256": "764126241c4cf24dcca0bf16e1bd08a277dff70c29e5f6237597663a9d97ff7d",
   "checks": [
     {
       "status": "PASS",

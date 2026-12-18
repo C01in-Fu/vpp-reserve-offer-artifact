@@ -55,4 +55,4 @@ python -I -B -X utf8 verify_r85.py --mode full --out ../full-results
 
 The first command uses only the standard library. For the second and third commands, use an isolated Python 3.12 environment. Add `--raw-aemo` and a new output directory to reconstruct the extracts from the public AEMO archives. That option needs network access. Results are written to `report.md`, `report.json`, and `logs/`. The ZIP's `audit_map.md` maps the paper's results to check IDs and inputs.
 
-Archive SHA-256: `ad5e8b93a38e4ce8dfc80ad00341f5ce46700e87acb06c248400a03afe9807b0`. The archive also records the fingerprint of the matching manuscript PDF; pass `--paper <path>` to check a separately supplied copy.
+Archive SHA-256: `e43f9d6950c0121ee15522465a5ac91cd61c4dc60ef63994e6c3257865f41e46`. The archive also records the fingerprint of the matching manuscript PDF; pass `--paper <path>` to check a separately supplied copy.

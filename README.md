@@ -4,7 +4,7 @@ This repository contains reproduction code, input files, and certificate checks 
 
 - [Download the reproducibility ZIP (v1.0.2)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip). Use this attachment, not GitHub’s generated source archive.
 - [Release notes and fingerprints](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2).
-- [Read detailed proofs (Theorems 2, 7, and 8)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/cc77cf650f29f4da98006bfedbe0d546c3134186/Proof_Notes.md).
+- [Read detailed proofs (Theorems 2, 7, and 8)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/e5c4bd8ec307806a125fd1b952c530eb97f6b386/Proof_Notes.md).
 
 ## Start with one offer
 
@@ -31,10 +31,10 @@ The check rejects 1,800 kW, verifies a 1,775 kW offer on the 25 kW grid, and rec
 
 Start with the repair lemma in §II-A. It connects the linear charge–discharge representation to physical dispatch at the lower edge of the tracking band. The key invariant is that repaired stocks and remaining charge allowance passed to each child are no smaller than in the relaxed policy. Lemma 3 then projects onto the common first action, rather than fitting a different first action to each path.
 
-- **Theorem 2 (§IV-C):** Follow the elimination of the common scalar split and the leaf paths supporting the resulting inequalities. The upper count and the construction attaining it are separate arguments. In the latter, look for the feasible policy after deleting any one leaf. [Detailed proof](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/cc77cf650f29f4da98006bfedbe0d546c3134186/Proof_Notes.md#theorem-2-two-batteries-and-arbitrary-depth). In the ZIP, see `audit_map.md` (`t2_historical`, `t2_independent`).
+- **Theorem 2 (§IV-C):** Follow the elimination of the common scalar split and the leaf paths supporting the resulting inequalities. The upper count and the construction attaining it are separate arguments. In the latter, look for the feasible policy after deleting any one leaf. [Detailed proof](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/e5c4bd8ec307806a125fd1b952c530eb97f6b386/Proof_Notes.md#theorem-2-two-batteries-and-arbitrary-depth). In the ZIP, see `audit_map.md` (`t2_historical`, `t2_independent`).
 - **Theorem 3 (§IV-D):** The second action reveals which battery can receive charge; the last action reveals which battery must deliver. The receiver–target pairs give the construction that attains the bound. Follow both single-deletion cases. Finite checks: `base/proof/check_T3_exact.py`.
-- **Theorem 7 (§VI-C):** Start from the subset rows for integer first commands with a fixed total, then follow the deletion witnesses, parity restriction, and counting argument. [Detailed proof](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/cc77cf650f29f4da98006bfedbe0d546c3134186/Proof_Notes.md#theorem-7-parity-witnesses-for-two-period-integer-commands). The ZIP includes `base/proof/check_T7_exact.py` for attainability witnesses and `supplement/check_parity_count.py` for finite counting checks.
-- **Theorem 8 (§VI-D):** The terminal guarantee fixes the first-period total. [Detailed proof and worked example](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/cc77cf650f29f4da98006bfedbe0d546c3134186/Proof_Notes.md#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total). The ZIP’s `audit_map.md` points to `extra/check_bounded.py` for finite checks.
+- **Theorem 7 (§VI-C):** Start from the subset rows for integer first commands with a fixed total, then follow the deletion witnesses, parity restriction, and counting argument. [Detailed proof](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/e5c4bd8ec307806a125fd1b952c530eb97f6b386/Proof_Notes.md#theorem-7-parity-witnesses-for-two-period-integer-commands). The ZIP includes `base/proof/check_T7_exact.py` for attainability witnesses and `supplement/check_parity_count.py` for finite counting checks.
+- **Theorem 8 (§VI-D):** The terminal guarantee fixes the first-period total. [Detailed proof and worked example](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/blob/e5c4bd8ec307806a125fd1b952c530eb97f6b386/Proof_Notes.md#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total). The ZIP’s `audit_map.md` points to `extra/check_bounded.py` for finite checks.
 
 These finite checks supplement the proofs in the paper; they do not replace them.
 

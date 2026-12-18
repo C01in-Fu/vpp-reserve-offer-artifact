@@ -1,0 +1,319 @@
+{
+  "counts": {
+    "PASS": 43,
+    "FAIL": 0,
+    "NOT_RUN": 0
+  },
+  "source_checks": [
+    "r49_archived_scip",
+    "fig1_plot",
+    "fig2_plot",
+    "raw_willbes1",
+    "raw_holdout"
+  ],
+  "manuscript_sha256": "38d6135ae471c8d29e7b5f19fae41022851ad421c785fc863791eae21e91198d",
+  "checks": [
+    {
+      "status": "PASS",
+      "id": "integrity",
+      "paper": "Artifact",
+      "evidence": "sha256",
+      "scope": "All bundled files and, when --paper is supplied, the matching PDF fingerprint."
+    },
+    {
+      "status": "PASS",
+      "id": "t2_historical",
+      "paper": "IV-C · Theorem 2",
+      "evidence": "exact_finite",
+      "scope": "Archived 12 trees, 164 deletions (not the general proof)"
+    },
+    {
+      "status": "PASS",
+      "id": "t2_independent",
+      "paper": "IV-C · Theorem 2",
+      "evidence": "exact_finite",
+      "scope": "96 independent parameter settings and 1,608 deletions"
+    },
+    {
+      "status": "PASS",
+      "id": "t3_historical",
+      "paper": "IV-D · Theorem 3",
+      "evidence": "exact_finite",
+      "scope": "27 rejected trees and 1,152 feasible deletions"
+    },
+    {
+      "status": "PASS",
+      "id": "t3_independent",
+      "paper": "IV-D · Theorem 3",
+      "evidence": "exact_finite",
+      "scope": "33 independent core fixtures and 2,352 deletion witnesses"
+    },
+    {
+      "status": "PASS",
+      "id": "section_v_exact",
+      "paper": "V",
+      "evidence": "exact_finite",
+      "scope": "Energy/signal/bid checks for frozen 32-leaf, six-action synthetic instance"
+    },
+    {
+      "status": "PASS",
+      "id": "r49_enumeration",
+      "paper": "VI-B",
+      "evidence": "exact_finite",
+      "scope": "71,088 subsets; not archived SCIP MILP/LP comparisons"
+    },
+    {
+      "status": "PASS",
+      "id": "t7_exact",
+      "paper": "VI-C · Theorem 7",
+      "evidence": "exact_finite",
+      "scope": "98 first vectors, 41 deletions, 508 terminal witnesses; not the general upper bound"
+    },
+    {
+      "status": "PASS",
+      "id": "r47_exact",
+      "paper": "V · R47 study",
+      "evidence": "exact_replay",
+      "scope": "Regenerate 63,000 exact award entries in frozen 1,000-tree study"
+    },
+    {
+      "status": "PASS",
+      "id": "r54_frozen",
+      "paper": "VII-C · Table I",
+      "evidence": "frozen_summary",
+      "scope": "Table I counts 19/8 and 18/7, 58/31/19; not a new optimizer run"
+    },
+    {
+      "status": "PASS",
+      "id": "r56_frozen",
+      "paper": "VII-C · fixed discounts",
+      "evidence": "frozen_summary",
+      "scope": "108 cases, 432 method records and 540 bid rows; not a new optimizer run"
+    },
+    {
+      "status": "PASS",
+      "id": "field_holdout_primary",
+      "paper": "VII-E · Australia",
+      "evidence": "frozen_extract_replay",
+      "scope": "Original replay from bundled extracts, not live AEMO download"
+    },
+    {
+      "status": "PASS",
+      "id": "field_holdout_sql",
+      "paper": "VII-E · Australia",
+      "evidence": "frozen_extract_replay",
+      "scope": "Independent SQL replay of 22/1 raw and 0/492 vs 0/492 screened"
+    },
+    {
+      "status": "PASS",
+      "id": "five_minute_exact",
+      "paper": "VII-A/B",
+      "evidence": "independent_exact_reconstruction",
+      "scope": "Nominal four-device tracking and all 95 delay/support optima; not original dual-solver/corner reruns"
+    },
+    {
+      "status": "PASS",
+      "id": "sixnine_exact",
+      "paper": "VII-C · 6-vs-9",
+      "evidence": "independent_exact_reconstruction",
+      "scope": "Matched seed 650504/20-unit instance, weighted cuts, 96-path attainment and exact deletion policies"
+    },
+    {
+      "status": "PASS",
+      "id": "three_action_receipt",
+      "paper": "VII-C · three actions",
+      "evidence": "receipt_only",
+      "scope": "Crosscheck 36/72 saved scope counts and 3,050 kW node exports; no physical model revalidation"
+    },
+    {
+      "status": "PASS",
+      "id": "willbes1_frozen",
+      "paper": "VII-D · WILLBES1",
+      "evidence": "frozen_extract_replay",
+      "scope": "Frozen market selections and two 75-point windows; not source extraction or delivered reserve"
+    },
+    {
+      "status": "PASS",
+      "id": "table_i_timing_receipt",
+      "paper": "VII-C · Table I",
+      "evidence": "receipt_only",
+      "scope": "Recompute historic median and linear p95 and historic SCIP deficit summaries; not new timings or SCIP solves"
+    },
+    {
+      "status": "PASS",
+      "id": "integer_plant_bounded",
+      "paper": "VI-D · Theorem 8 and Fig. 1(a)",
+      "evidence": "exact_finite",
+      "scope": "Small capped-vector enumeration and fixed-plant command decisions; not old SCIP/HiGHS jobs"
+    },
+    {
+      "status": "PASS",
+      "id": "t3_named_witnesses",
+      "paper": "IV-D · Theorem 3",
+      "evidence": "exact_finite",
+      "scope": "Fully named node/policy JSON for two and three devices; not the symbolic proof"
+    },
+    {
+      "status": "PASS",
+      "id": "scipy_dependency",
+      "paper": "Full mode",
+      "evidence": "environment",
+      "scope": "NumPy/SciPy import and versions"
+    },
+    {
+      "status": "PASS",
+      "id": "highspy_dependency",
+      "paper": "Full mode",
+      "evidence": "environment",
+      "scope": "NumPy/highspy import and versions"
+    },
+    {
+      "status": "PASS",
+      "id": "section_v_milp",
+      "paper": "V",
+      "evidence": "fresh_numerical_replay",
+      "scope": "Independent 523 + 57 SciPy/HiGHS MILP comparisons at 1e-6 MW"
+    },
+    {
+      "status": "PASS",
+      "id": "t3_full_band",
+      "paper": "IV-D · Theorem 3",
+      "evidence": "fresh_numerical_replay",
+      "scope": "1,179 decisions: 27 rejects and 1,152 deletions"
+    },
+    {
+      "status": "PASS",
+      "id": "t3_capacity_gap",
+      "paper": "IV-D · Theorem 3",
+      "evidence": "fresh_numerical_replay",
+      "scope": "27 numerical optima versus exact capacity"
+    },
+    {
+      "status": "PASS",
+      "id": "r47_lp",
+      "paper": "V · R47 study",
+      "evidence": "fresh_numerical_replay",
+      "scope": "8,780 independent HiGHS solves"
+    },
+    {
+      "status": "PASS",
+      "id": "r47_nocharge",
+      "paper": "V · R47 study",
+      "evidence": "fresh_numerical_replay",
+      "scope": "1,000 independent no-charge solves; counts 70/34/5"
+    },
+    {
+      "status": "PASS",
+      "id": "r54_nextlot",
+      "paper": "VII-C · next-lot diagnostic",
+      "evidence": "numerical_extract_replay",
+      "scope": "61 singleton, 30 pair, 17 not rejected by any pair at the first infeasible lot; not a field rate"
+    },
+    {
+      "status": "PASS",
+      "id": "fig2_values",
+      "paper": "VII-C · Fig. 2",
+      "evidence": "fresh_numerical_replay",
+      "scope": "Recalculate ceilings/paths from frozen inputs; not byte-for-byte plot regeneration"
+    },
+    {
+      "status": "PASS",
+      "id": "r54_fresh",
+      "paper": "VII-C · Table I",
+      "evidence": "fresh_solver",
+      "scope": "Re-solve all 108 R54 scenarios, including four methods; no comparison of hardware timings"
+    },
+    {
+      "status": "PASS",
+      "id": "r56_fresh",
+      "paper": "VII-C · fixed discounts",
+      "evidence": "fresh_solver",
+      "scope": "Independently regenerate R56 cohort and rule table from archived seeds"
+    },
+    {
+      "status": "PASS",
+      "id": "r56_fresh_counts",
+      "paper": "VII-C · fixed discounts",
+      "evidence": "fresh_output_assertions",
+      "scope": "Assert counts in the fresh solver output, not in archived logs"
+    },
+    {
+      "status": "PASS",
+      "id": "r56_scaled_commands",
+      "paper": "VII-C · fixed first allocations",
+      "evidence": "fresh_output_replay",
+      "scope": "Recheck nonanticipative command shortages for regenerated solutions"
+    },
+    {
+      "status": "PASS",
+      "id": "fresh_compare_108",
+      "paper": "VII-C · two 108-cohorts",
+      "evidence": "fresh_vs_frozen_comparison",
+      "scope": "Match categorical fields and 432+432+540 numerical rows at 1e-6 (exclude elapsed time)"
+    },
+    {
+      "status": "PASS",
+      "id": "r63_recovered_certificates",
+      "paper": "VII-C · recovered original 36-library studies",
+      "evidence": "exact_witness_replay",
+      "scope": "Archived R63: two exact weighted rejections from original seeded inputs"
+    },
+    {
+      "status": "PASS",
+      "id": "r65_recovered_certificates",
+      "paper": "VII-C · recovered original 36-library studies",
+      "evidence": "exact_witness_replay",
+      "scope": "Archived R65: exact replay of all 36 inputs and recorded certificates"
+    },
+    {
+      "status": "PASS",
+      "id": "original_36_three_action",
+      "paper": "VII-C · recovered original 36-library studies",
+      "evidence": "fresh_solver",
+      "scope": "Re-solve original 36 three-action libraries in both charge arms; compare by case"
+    },
+    {
+      "status": "PASS",
+      "id": "original_36_discharge",
+      "paper": "VII-C · recovered original 36-library studies",
+      "evidence": "fresh_solver",
+      "scope": "Re-solve original 36 discharge-only libraries and recheck exact outcomes"
+    },
+    {
+      "status": "PASS",
+      "id": "r49_archived_scip",
+      "paper": "VI-B · SCIP comparisons",
+      "evidence": "fresh_solver",
+      "scope": "Original 250 MILPs and 419 LPs; all 90 frozen examples and tallies matched."
+    },
+    {
+      "status": "PASS",
+      "id": "fig1_plot",
+      "paper": "Figure 1",
+      "evidence": "figure_regeneration",
+      "scope": "Original command-grid and notice calculations (HiGHS/SCIP), original plotting code and exact reference rendering."
+    },
+    {
+      "status": "PASS",
+      "id": "fig2_plot",
+      "paper": "Figure 2",
+      "evidence": "figure_regeneration",
+      "scope": "Original rational checks, 10 deletion witnesses and original plotting code; exact reference rendering."
+    },
+    {
+      "status": "PASS",
+      "id": "raw_willbes1",
+      "paper": "VII-D · WILLBES1",
+      "evidence": "official_source_reconstruction",
+      "scope": "Five official original daily ZIPs; 32 market rows and 75 quality-1 FPP observations per window."
+    },
+    {
+      "status": "PASS",
+      "id": "raw_holdout",
+      "paper": "VII-E · Australia",
+      "evidence": "official_source_reconstruction",
+      "scope": "Re-extracted all five data slices with original source checks, then reproduced 0/492 at each lead."
+    }
+  ],
+  "carried_forward_evidence": "The verified experiments are unchanged. The current release separately checks archive integrity and the matching manuscript fingerprint."
+}

@@ -1,6 +1,6 @@
 # Proof notes: fixed reserve offers for battery fleets
 
-Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Power Plants*. These notes expand selected steps of the manuscript proofs; they do not change any assumption, result, or experiment. The submitted manuscript and the [v1.0.2 reproducibility release](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) are unchanged. The release attachment and its checksums remain the reference for reproducibility. The finite checks cited below illustrate or verify particular instances, not the general theorems.
+Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Power Plants*. These notes expand selected steps of the manuscript proofs; they do not change any assumption, result, or experiment. The submitted manuscript and the [v1.0.2 reproducibility release](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) are unchanged. The release attachment and its checksums remain the reference for reproducibility. The proofs establish the general bounds under the stated assumptions. The scripts check specific instances; the field records provide operating context but do not show whether the method reduces delivery failures in practice.
 
 - [What a rejection core adds](#what-a-rejection-core-adds)
 - [Theorem 2, Section IV-C: two batteries and arbitrary depth](#theorem-2-two-batteries-and-arbitrary-depth)
@@ -197,7 +197,7 @@ For one deletion witness, remove $MAX$ and discharge $(203,197)$ at the root, le
 
 ### 7. What finite checks do and do not establish
 
-The release ZIP includes the historical exact checker `base/historical/sharp/verify_sharp.py` (12 trees, 164 single-leaf deletion policies, and 4,772 retained-path replays), and the independent instance checker `base/proof/check_T2_exact.py`. These are finite demonstrations of the construction; the projection, counting, and uniform perturbation arguments above establish the stated model-wide result. Numeric solver tolerances, observed market traces, feeder constraints, and integer device commands do not validate or extend this theorem.
+The release ZIP includes the historical exact checker `base/historical/sharp/verify_sharp.py` (12 trees, 164 single-leaf deletion policies, and 4,772 retained-path replays), and the independent instance checker `base/proof/check_T2_exact.py`.
 
 In the extracted ZIP, find `t2_historical` and `t2_independent` under §IV-C in `audit_map.md`. From the ZIP root, run:
 
@@ -292,7 +292,11 @@ Every single deletion therefore passes, and every smaller restriction inherits a
 
 ### How this relates to the experiments
 
-The two-battery three-action study in Section V compares offers with and without lossy charging and checks when separately feasible paths still conflict. In the 36-library three-action replay in Section VII-C, scenario selection admitted an infeasible bid in two 50-battery libraries on the 25 kW grid, both with and without charging. The former tests the effect of charging; the latter tests whether reducing the library can miss an infeasible offer. Neither estimates the frequency of a core of size $n^2$ or verifies the bound. The corresponding ZIP index entries are `r47_exact` (with `r47_lp` and `r47_nocharge` for the solver comparisons) and `three_action_receipt` (with `r63_recovered_certificates` and `original_36_three_action` for the replay). The separate two-period, discharge-only replay is not a Theorem 3 check.
+**Two batteries over three actions (Section V).** The 1,000-tree study compares offers with and without lossy charging and checks when separately feasible paths still conflict.
+
+**Three-action replay (36 libraries, Section VII-C).** Scenario selection admitted an infeasible offer in two 50-battery libraries on the 25 kW grid, both with and without charging. Neither study estimates the frequency of a core of size $n^2$. The separate two-period, discharge-only replay is not a Theorem 3 check.
+
+In the ZIP, look up `r47_exact`, `r47_lp`, and `r47_nocharge` for the two-battery study; `three_action_receipt` for the archived three-action summary; `r63_recovered_certificates` for the two exact rejection witnesses; and `original_36_three_action` for the full three-action rerun.
 
 ### Reproduce finite checks
 
@@ -304,7 +308,7 @@ From the extracted v1.0.2 ZIP root, use the Section IV-D entries in `audit_map.m
 | `t3_independent` | `python -I -S -B -X utf8 base/proof/check_T3_exact.py` |
 | `t3_named_witnesses` | `python -I -S -B -X utf8 extra/theorem3/check_theorem3_witnesses.py` |
 
-The first check replays 27 exact rejections and 1,152 single deletions. The second covers 33 fixtures and 2,352 deletions. The last gives fully named rational examples for two and three batteries. They check finite instances; the arbitrary-fleet bound and sharpness follow from the arguments above, not from the scripts.
+The first check replays 27 exact rejections and 1,152 single deletions. The second covers 33 fixtures and 2,352 deletions. The last gives fully named rational examples for two and three batteries.
 
 ## Redispatch or reassess the offer? (Section VII-C)
 
@@ -362,7 +366,7 @@ If $M>0$, divide by $M$ and round down to obtain $M\le\lfloor 2^{d-1}(d+2\lfloor
 
 For positive integers $p_j,f_j$, take $b_j=p_j+f_j$ and let $m=\lfloor n/2\rfloor$. The paths are all $m$-subsets. The terminal limit is $f_j+1$ on the named devices and $f_j$ elsewhere. Require $\sum_j(p_j-1)+m$ in the first period and $\sum_j f_j+1$ in the second; both requests may be exact. At least $m$ devices must attain their first limits, since with fewer than $m$ the first total is too small. A path naming $m$ such devices has no extra tick available and fails. For a deletion of $S_0$, choose the first limits on $S_0$ and one below them elsewhere. That schedule meets the first total. Every retained subset contains at least one device outside $S_0$, so its terminal maximum has at least one extra tick and the target is feasible. Thus the full family is a core of size $\binom{n}{m}$, attaining the five bounds.
 
-The ZIP checks `base/proof/check_T7_exact.py` and `supplement/check_parity_count.py` address the finite witnesses and the count, respectively. The witness-to-label reduction is the analytic argument above; neither script replaces it.
+The ZIP checks `base/proof/check_T7_exact.py` and `supplement/check_parity_count.py` address the finite witnesses and the count, respectively. The witness-to-label reduction is the analytic argument above.
 
 In the extracted ZIP, find `t7_exact` under §VI-C in `audit_map.md`. From the ZIP root, run:
 

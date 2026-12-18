@@ -22,12 +22,13 @@ The check rejects 1,800 kW, verifies a 1,775 kW offer on the 25 kW grid, and rec
 | --- | --- |
 | Theorems 2, 3, 7, and 8 | Use the [proof reading guide](#reading-the-proofs) below. |
 | §V, 32-leaf case for Proposition 1 | Run `python -I -S -B -X utf8 delta/section_v/verify_section_v.py`. This is the pre-dispatch message test, not the timing sweep in Fig. 1(b). |
+| §V, two batteries over three actions (1,000 trees) | [What changes when lossy charging is allowed?](Proof_Notes.md#how-this-relates-to-the-experiments) See [validation](VALIDATION.md#executable-coverage) for the exact replay (`r47_exact`) and solver checks (`r47_lp`, `r47_nocharge`). |
 | Fig. 1, command resolution (§VI-E) and notice (§VII-B) | See `extended/figures/` in the ZIP for rendering and numerical checks. |
-| §VII-C, Table I: 108 libraries | [Redispatch or reassess the offer?](Proof_Notes.md#redispatch-or-reassess-the-offer-section-vii-c) See also the [validation report](VALIDATION.md#executable-coverage). |
-| §VII-C, 36-library three-action replay | [How this relates to Theorem 3](Proof_Notes.md#how-this-relates-to-the-experiments). |
-| §VII-C, separate 36-library two-period, discharge-only replay | See [Start with one offer](#start-with-one-offer) for the six- versus nine-path example. |
+| §VII-C, Table I: 108 libraries | [Redispatch or reassess the offer?](Proof_Notes.md#redispatch-or-reassess-the-offer-section-vii-c) See [validation](VALIDATION.md#executable-coverage) for the archived summary (`r54_frozen`) and the solver rerun (`r54_fresh`). |
+| §VII-C, 36-library three-action replay | [Can scenario reduction miss an infeasible offer?](Proof_Notes.md#how-this-relates-to-the-experiments) See [validation](VALIDATION.md#executable-coverage) for the full replay (`original_36_three_action`). |
+| §VII-C, separate 36-library two-period, discharge-only replay | [Check the preselected offers](VALIDATION.md#executable-coverage) (`original_36_discharge`), or [run the six- versus nine-path example](#start-with-one-offer) from this group. |
 | §VII-C, Fig. 2: 50 batteries, three versus five paths | See `extended/figures/`. This is a separate case from the 20-battery example above. |
-| §VII-D/E, WILLBES1 and the Australian holdout | See the [source checks](VALIDATION.md#source-and-rendering-checks) and [data sources](DATA_SOURCES.md). The screened 0/492 tie does not establish a notice benefit. |
+| §VII-D/E, WILLBES1 and the Australian holdout | See the [source checks](VALIDATION.md#source-and-rendering-checks) and [data sources](DATA_SOURCES.md). |
 
 ## Reading the proofs
 
@@ -50,7 +51,7 @@ python -I -S -B -X utf8 check.py
 cd ../..
 ~~~
 
-The 6-hour and 1-hour screens both return 0/492. This checks the calculation on the extracted records. It does not establish a notice effect. Use the source option below to rebuild the extracts from the original public reports.
+Both leads (6 hours and 1 hour) return 0/492 on the bundled extracts; the screened counts do not distinguish them. Rebuilding the extracts from the original public reports is a separate source check (see below).
 
 ## Run more checks
 

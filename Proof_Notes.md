@@ -192,6 +192,15 @@ For one deletion witness, remove $MAX$ and discharge $(203,197)$ at the root, le
 
 The release ZIP includes the historical exact checker `base/historical/sharp/verify_sharp.py` (12 trees, 164 single-leaf deletion policies, and 4,772 retained-path replays), and the independent instance checker `base/proof/check_T2_exact.py`. These are finite demonstrations of the construction; the projection, counting, and uniform perturbation arguments above establish the stated model-wide result. Numeric solver tolerances, observed market traces, feeder constraints, and integer device commands do not validate or extend this theorem.
 
+In the extracted ZIP, find `t2_historical` and `t2_independent` under §IV-C in `audit_map.md`. From the ZIP root, run:
+
+```sh
+python -I -S -B -X utf8 base/historical/sharp/verify_sharp.py
+python -I -S -B -X utf8 base/proof/check_T2_exact.py
+```
+
+Compare the first command’s JSON output with `base/historical/sharp/receipt.json`. The second checks 96 parameter fixtures, including 1,608 single-leaf deletion policies.
+
 ## Theorem 7: parity witnesses for two-period integer commands
 
 Use the two-period discharge-only model with full disclosure between periods (Section VI-C). All quantities in this section are integer command quanta. An inclusion-minimal rejection core is infeasible as a whole but feasible after any one path is removed. The maximum core sizes for $n=2,3,4,5,6$ are $2,3,6,10,20$, respectively.
@@ -228,13 +237,22 @@ $$
 \frac{(dM)^2}{2^{d-1}}\le \sum_v a_v^2=dM+2\sum_i D_i\le M(d+2\lfloor d^2/4\rfloor).
 $$
 
-If $M>0$, divide by $M$ and round down to obtain $M\le\lfloor 2^{d-1}(d+2\lfloor d^2/4\rfloor)/d^2\rfloor$. For $d=2,3,4,5$ this gives $2,3,6,10$. For six coordinates, split on the value of one bit. In each of the two five-dimensional faces, the surviving labels retain the midpoint property and have common free-coordinate parity. Their parity classes need not be the same across faces. Each face contains at most $10$ labels, for a total of at most $20$. The number of paths is no larger than the number of retained rows, hence no larger than these bounds.
+If $M>0$, divide by $M$ and round down to obtain $M\le\lfloor 2^{d-1}(d+2\lfloor d^2/4\rfloor)/d^2\rfloor$. For $d=2,3,4,5$ this gives $2,3,6,10$. For six coordinates, the direct count gives only $21$. To obtain the tighter bound, split on the value of one bit. In each of the two five-dimensional faces, the surviving labels retain the midpoint property and have common free-coordinate parity. Their parity classes need not be the same across faces. Each face contains at most $10$ labels, for a total of at most $20$. The number of paths is no larger than the number of retained rows, hence no larger than these bounds.
 
 ### A matching construction
 
 For positive integers $p_j,f_j$, take $b_j=p_j+f_j$ and let $m=\lfloor n/2\rfloor$. The paths are all $m$-subsets. The terminal limit is $f_j+1$ on the named devices and $f_j$ elsewhere. Require $\sum_j(p_j-1)+m$ in the first period and $\sum_j f_j+1$ in the second; both requests may be exact. At least $m$ devices must attain their first limits, since with fewer than $m$ the first total is too small. A path naming $m$ such devices has no extra tick available and fails. For a deletion of $S_0$, choose the first limits on $S_0$ and one below them elsewhere. That schedule meets the first total. Every retained subset contains at least one device outside $S_0$, so its terminal maximum has at least one extra tick and the target is feasible. Thus the full family is a core of size $\binom{n}{m}$, attaining the five bounds.
 
 The ZIP checks `base/proof/check_T7_exact.py` and `supplement/check_parity_count.py` address the finite witnesses and the count, respectively. The witness-to-label reduction is the analytic argument above; neither script replaces it.
+
+In the extracted ZIP, find `t7_exact` under §VI-C in `audit_map.md`. From the ZIP root, run:
+
+```sh
+python -I -S -B -X utf8 base/proof/check_T7_exact.py
+python -I -S -B -X utf8 supplement/check_parity_count.py
+```
+
+The first command checks 98 first vectors, 41 single deletions, and 508 retained-path witnesses. The second is a separate counting check, not a separate `audit_map.md` entry.
 
 ## Theorem 8: a one-tick deletion effect at a fixed first total
 
@@ -259,3 +277,9 @@ Thus $r\ge\ell$. For $e\ge2$, the last fraction is strictly larger than $e-1$, s
 **Worked example.** With $n=4$, $m=2$, $J=2$ and $g=2$, the extra stock totals $6=4\cdot1+2$, so $r=\ell=2$. The full guarantee is $10$ ticks. If the pair $\{1,2\}$ is omitted, use $z=(1,1,2,2)$, or $x=(1,1,0,0)$. Every retained pair has extra sum at least $3$. Thus the guarantee becomes $11$; permuting the coordinates handles any omitted pair.
 
 This is a terminal guarantee at **fixed** $g$, not a general offer-capacity formula. The plant example following Theorem 8 imposes its own tracking band and also optimizes over $g$. In the release ZIP, the row for Section VI-D in `audit_map.md` points to `extra/check_bounded.py` for the finite checks.
+
+For the §VI-D entry `integer_plant_bounded` (including the command decisions in Fig. 1(a)), run from the extracted ZIP root:
+
+```sh
+python -I -S -B -X utf8 extra/check_bounded.py
+```

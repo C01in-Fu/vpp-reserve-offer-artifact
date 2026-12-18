@@ -4,6 +4,7 @@ Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Powe
 
 - [Theorem 2, Section IV-C: two batteries and arbitrary depth](#theorem-2-two-batteries-and-arbitrary-depth)
 - [Theorem 3, Section IV-D: the sharp three-stage bound](#theorem-3-the-sharp-three-stage-bound)
+- [Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)
 - [Theorem 7, Section VI-C: parity witnesses for integer commands](#theorem-7-parity-witnesses-for-two-period-integer-commands)
 - [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
 
@@ -202,6 +203,8 @@ python -I -S -B -X utf8 base/proof/check_T2_exact.py
 
 Compare the first command’s JSON output with `base/historical/sharp/receipt.json`. The second checks 96 parameter fixtures, including 1,608 single-leaf deletion policies.
 
+**Dispatch implication.** Two batteries can pass every path separately and still have no common power split at a shared history. The bound limits the size of a rejection witness; checking an arbitrary sample of that size does not certify the offer.
+
 ## Theorem 3: the sharp three-stage bound
 
 This expands Section IV-D. First dispatch the fleet without knowing the continuation. At the second action, learn which unit $k$ can receive charge; at the third, learn which unit $j$ has the large discharge rating. The claim is $K_n(3)=n^2$ for $n\ge2$ and arbitrary fixed $0<r_i<1$, with local charging caps and either no path cap or a prescribed $B>0$. A core rejects the bid but becomes feasible after deleting any one of its leaves. Deletion preserves the histories, action times, and limits of all retained paths.
@@ -280,6 +283,8 @@ These are one first dispatch for the entire retained tree and one second dispatc
 
 Every single deletion therefore passes, and every smaller restriction inherits a feasible policy. Together with full-tree rejection, this proves that the constructed tree is a core of size $n^2$. The count concerns how many paths a fixed-bid rejection can require, not the size of any capacity loss.
 
+**Dispatch implication.** In this construction the charge decision must be made before the final delivery unit is known. A charging decision that depends on the identity of that final unit is not implementable at the second action.
+
 ### How this relates to the experiments
 
 The two-battery three-action study in Section V compares offers with and without lossy charging and checks when separately feasible paths still conflict. In the 36-library three-action replay in Section VII-C, scenario selection admitted an infeasible bid in two 50-battery libraries on the 25 kW grid, both with and without charging. The former tests the effect of charging; the latter tests whether reducing the library can miss an infeasible offer. Neither estimates the frequency of a core of size $n^2$ or verifies the bound. The corresponding ZIP index entries are `r47_exact` (with `r47_lp` and `r47_nocharge` for the solver comparisons) and `three_action_receipt` (with `r63_recovered_certificates` and `original_36_three_action` for the replay). The separate two-period, discharge-only replay is not a Theorem 3 check.
@@ -295,6 +300,12 @@ From the extracted v1.0.2 ZIP root, use the Section IV-D entries in `audit_map.m
 | `t3_named_witnesses` | `python -I -S -B -X utf8 extra/theorem3/check_theorem3_witnesses.py` |
 
 The first check replays 27 exact rejections and 1,152 single deletions. The second covers 33 fixtures and 2,352 deletions. The last gives fully named rational examples for two and three batteries. They check finite instances; the arbitrary-fleet bound and sharpness follow from the arguments above, not from the scripts.
+
+## Redispatch or reassess the offer? (Section VII-C)
+
+When a proposed dispatch fails, should the operator change the dispatch or reconsider the reserve offer? To tell, first check whether the proposed first dispatch can be extended to the full library. If it cannot, allow a different first dispatch but keep the offer fixed. In 50 of the 108 synthetic scenario libraries, the first dispatch selected on the reduced library had no feasible continuation across the full library. In 31 of those cases, a different allocation across the batteries kept the offered capacity feasible. In the other 19, no policy using only the information available at each decision could deliver that capacity on the modeled tree.
+
+This distinction helps an operator avoid cutting a deliverable offer or committing to one that cannot be met under the modeled conditions. Rejection calls for reassessing the offer; it does not say how much capacity to cut. The replay illustrates the decision at the aggregate delivery point. It does not certify feeder security or measure reductions in delivery failures at real sites. See Table I and the `r54_frozen` entry in the ZIP’s `audit_map.md` for the archived panel results.
 
 ## Theorem 7: parity witnesses for two-period integer commands
 
@@ -349,6 +360,8 @@ python -I -S -B -X utf8 supplement/check_parity_count.py
 
 The first command checks 98 first vectors, 41 single deletions, and 508 retained-path witnesses. The second is a separate counting check, not a separate `audit_map.md` entry.
 
+**Dispatch implication.** In this two-period model, the common first dispatch must lie on the device command grid and still admit a continuation on every path. A feasible continuous solution alone does not establish that an implementable integer dispatch exists.
+
 ## Theorem 8: a one-tick deletion effect at a fixed first total
 
 This section uses the symmetric model in Section VI-D of the paper, with two discharge-only periods and integer commands. There are $n$ batteries, each with stock $2J$ and first-period limit $J$. The first command $x$ is shared by all paths and has the fixed total $g$. At the second period, the subset $S$ of $m$ batteries with high limit $2J$ is revealed; every other battery has limit $J$. The library contains every $m$-subset and $2\le m\le n-2$. Put $\ell=n-m$ and write $nJ-g=nL+r$ with $0\le r<n$.
@@ -370,6 +383,8 @@ $$
 Thus $r\ge\ell$. For $e\ge2$, the last fraction is strictly larger than $e-1$, so integrality gives $r\ge\ell+e$. If $r<\ell$, no improvement is possible. If $r>\ell$, any improvement would require $e\ge r-\ell+1\ge2$, which violates the bound. At $r=\ell$, only $e=1$ can improve the full-library value. Assign $L$ on $S_0$ and $L+1$ off $S_0$. This fits the caps and has the specified total. Every retained subset uses at least one coordinate outside $S_0$, so it attains at least $nJ+mL+1$. This proves the exact gain of one at $r=\ell$, and zero otherwise. In particular the endpoints $g=0$ and $g=nJ$ have $r=0$ and no gain.
 
 **Worked example.** With $n=4$, $m=2$, $J=2$ and $g=2$, the extra stock totals $6=4\cdot1+2$, so $r=\ell=2$. The full guarantee is $10$ ticks. If the pair $\{1,2\}$ is omitted, use $z=(1,1,2,2)$, or $x=(1,1,0,0)$. Every retained pair has extra sum at least $3$. Thus the guarantee becomes $11$; permuting the coordinates handles any omitted pair.
+
+**Dispatch implication.** With the first-period total and the command grid unchanged, dropping one availability pattern can make the reduced library overstate the full-library terminal guarantee by one tick in this symmetric model. That extra tick is not a gain from finer control.
 
 This is a terminal guarantee at **fixed** $g$, not a general offer-capacity formula. The plant example following Theorem 8 imposes its own tracking band and also optimizes over $g$. In the release ZIP, the row for Section VI-D in `audit_map.md` points to `extra/check_bounded.py` for the finite checks.
 

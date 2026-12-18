@@ -280,6 +280,10 @@ These are one first dispatch for the entire retained tree and one second dispatc
 
 Every single deletion therefore passes, and every smaller restriction inherits a feasible policy. Together with full-tree rejection, this proves that the constructed tree is a core of size $n^2$. The count concerns how many paths a fixed-bid rejection can require, not the size of any capacity loss.
 
+### How this relates to the experiments
+
+The two-battery three-action study in Section V compares offers with and without lossy charging and checks when separately feasible paths still conflict. In the 36-library three-action replay in Section VII-C, scenario selection admitted an infeasible bid in two 50-battery libraries on the 25 kW grid, both with and without charging. The former tests the effect of charging; the latter tests whether reducing the library can miss an infeasible offer. Neither estimates the frequency of a core of size $n^2$ or verifies the bound. The corresponding ZIP index entries are `r47_exact` (with `r47_lp` and `r47_nocharge` for the solver comparisons) and `three_action_receipt` (with `r63_recovered_certificates` and `original_36_three_action` for the replay). The separate two-period, discharge-only replay is not a Theorem 3 check.
+
 ### Reproduce finite checks
 
 From the extracted v1.0.2 ZIP root, use the Section IV-D entries in `audit_map.md`:

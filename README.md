@@ -12,7 +12,7 @@ This repository contains reproduction code, input files, and certificate checks 
 Download the named Release attachment for your environment, not GitHub’s automatic **Source code (zip)** or **Source code (tar.gz)**. Extract it into a new directory.
 
 - [v1.0.2 release notes and checksums](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) · [v1.0.3 release notes and checksums](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3)
-- [Validation guide](VALIDATION.md) · [v1.0.2 machine-readable results](validation.json)
+- [Validation guide](VALIDATION.md) · [v1.0.2 machine-readable results](validation.json) · [v1.0.3 Windows run (43 PASS; JSON)](validation-windows-v1.0.3.json)
 - 📘 **[Read detailed proofs (Theorems 2, 3, 7, and 8)](Proof_Notes.md)**.
 
 ## Start with one offer

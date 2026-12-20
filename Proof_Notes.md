@@ -7,7 +7,7 @@ Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Powe
 - [Theorem 3, Section IV-D: the sharp three-stage bound](#theorem-3-the-sharp-three-stage-bound)
 - [Theorem 7, Section VI-C: parity witnesses for integer commands](#theorem-7-parity-witnesses-for-two-period-integer-commands)
 - [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
-- [Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)
+- 📊 [Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)
 
 ## What a rejection core adds
 

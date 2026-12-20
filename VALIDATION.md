@@ -64,6 +64,9 @@ In a separate copy, replacing only the 36 CRLF endings with LF reproduced the ex
 <details>
 <summary>Check this specific Windows mismatch on a copy</summary>
 
+The example below uses `../full-results`. If you followed the README inside the ZIP, use `../reproduction-full` instead, or substitute the directory you passed to `--out`.
+
+
 From the extracted ZIP directory, run the following in Python after the full command above. It expects the original `../full-results` directory and the error `fresh exact receipt does not match this output`. It stops if changing line endings alone cannot reproduce the expected digest.
 
 ~~~python

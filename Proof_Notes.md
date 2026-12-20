@@ -445,6 +445,14 @@ In seven of these 19 cases, every pair of paths admitted the original offer even
 
 Pairwise checks allow different first dispatches for different pairs. The operator must choose one first dispatch for the entire library. A rejection core identifies paths whose requirements make that choice impossible at the proposed offer. To certify the highest feasible grid offer, a feasible policy at that level and a rejection of the next level suffice.
 
+[![Three panels: why pairwise feasibility can fail, outcomes of the 108-library synthetic replay, and the six-versus-nine-path example](vpp-reserve-decision-guide-paths.png)](vpp-reserve-decision-guide-paths.png)
+
+[Open the vector PDF](vpp-reserve-decision-guide-paths.pdf)
+
+**When to redispatch and when to reassess the offer.** (A) Theorem 5’s three-battery example at $q=1$ shows why feasible first dispatches for each pair of paths need not yield one dispatch that works for all three. (B) The Section VII-C fast-forward selection experiment uses 108 synthetic libraries. The heatmap groups the 19 infeasible offers by the fewest paths needed to reject them and the cut needed to reach the highest feasible 25 kW grid offer. The orange connector marks the illustrated 3,925 kW offer: paths 12, 46, and 60 reject it, although every pair passes; the highest feasible grid offer is 3,900 kW. (C) In a separate 20-battery, discharge-only case, six paths reject 1,800 kW. The exact continuous ceiling is about 1,799.751 kW; the nine paths that preserve it include the original six plus the three shown in orange. The grid cuts are not measured delivery shortfalls.
+
+*Image credit:* M5BAT photograph, cropped from [Koltermann et al., RWTH Aachen University dataset report, p. 2](https://publications.rwth-aachen.de/record/985923/files/Report_04-2023.pdf#page=2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The photograph shows operating context, not the modeled three-battery example or an input to the 108 libraries. The dispatch console is an illustration, not a real system screenshot.
+
 The seven-case breakdown summarizes the original synthetic panel. It measures changes in offer levels, not observed delivery shortfalls. For Table I, see `r54_frozen` in `audit_map.md`. To reproduce the breakdown, match the `ffs` rows at `lot_kw=25` in `terminal_gap_audit.csv` (inside `base/historical/R54_scale_review.zip`) to `base/historical/R56_core/core_results.csv` by fleet size, seed, family and original offer. Select `failing_pairs=0` and round `full_cap_kw` down to the nearest 25 kW.
 
 ### A small capacity gap can change the offer step

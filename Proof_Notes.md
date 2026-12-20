@@ -37,7 +37,7 @@ Theorems 2 and 3 determine the largest possible core size under their respective
 
 ## Theorem 1: one-way dispatch (proof route)
 
-Start with Lemma 1 in Section III. Along a path, the cumulative request and forced discharge give necessary stock tests for a bid feasible on that path alone. Order the initial stocks once, so the lower-stock battery is the only one allowed to receive charge. Lemma 2 uses doubled units to construct one causal policy for half the bid, keeping track of the stocks and charging budget at each history. In the sharp example, either battery can be called alone at the end. A transfer chosen before that disclosure must support both possibilities, which gives the factor of one half.
+Start with Lemma 1 in Section III. Along a path, the cumulative request and forced discharge give necessary stock tests for a bid feasible on that path alone. Label the batteries once so that $x_0\le y_0$. Lemma 2 uses doubled units to construct one causal policy for half the bid, tracking the stocks and charging budget at each history. In this constructed policy, the second battery never charges. In the sharp example, either battery can be called alone at the end. A transfer chosen before that disclosure must support both possibilities, which gives the factor of one half.
 
 ## Theorem 2: two batteries and arbitrary depth
 
@@ -342,7 +342,7 @@ In Section IV, let $m$ be the smaller of the number of leaves and $K_n(H)$. On a
 
 ## Theorem 5: capacity gap under deletion (proof route)
 
-Use the policies at the common leave-one-out level $A$ (Section VI-A). At shared histories all deletion policies still serve the request; on path $i$'s private suffix, only the policy omitting $i$ can fall short. The weights account for that missing share, and Section II repairs the mixture. With no charging, the initial stocks can serve each private suffix at $A$. An extra policy that idles at shared histories then improves the bound from $1/k$ to $1/(k+1)$. Here $k$ counts retained paths and $G=A-Q_E$ is the capacity gap.
+Let $E$ contain $k\ge 2$ retained paths. Let $A>0$ be the smallest capacity obtained by removing one path from $E$, and let $G=A-Q_E$. Theorem 5 bounds the relative capacity gap $G/A$. Use the deletion policies at the common bid $A$ (Section VI-A). At shared histories all deletion policies still serve the request; on path $i$'s private suffix, only the policy omitting $i$ can fall short. The weights account for that missing share, and Section II repairs the mixture. With no charging, the initial stocks can serve each private suffix at $A$. An extra policy that idles at shared histories tightens the upper bound on $G/A$ from $1/k$ to $1/(k+1)$.
 
 ## Theorem 6: the heterogeneous two-block test (proof route)
 

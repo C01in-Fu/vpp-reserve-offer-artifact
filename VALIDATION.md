@@ -2,7 +2,9 @@
 
 **20 December 2026 · [v1.0.2](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2)**
 
-All 43 checks ran and passed under Ubuntu 24.04 on WSL with the original manuscript supplied. On native Windows, 42 passed and one comparison stopped at a line-ending check. The [Windows note](#windows-line-endings) records the unmodified result and the separate diagnostic. No pass status was copied from a previous report. The checks include fresh optimizations, exact finite examples and audits of saved records. The [machine-readable results](validation.json) give each check’s scope and the versions used.
+**Native Windows 11 (v1.0.3):** All 43 checks passed in a fresh full run with the original manuscript and both public AEMO reconstructions. Use the [compatibility release](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3). The update affects only the line-ending comparison for freshly generated results; it does not change archived experiment inputs, results, or certificates.
+
+**Original submission archive (v1.0.2):** All 43 checks ran and passed under Ubuntu 24.04 on WSL with the original manuscript supplied. On native Windows, 42 passed and one comparison stopped at a line-ending check. The [Windows note](#windows-line-endings) records the unmodified result and the separate diagnostic. No pass status was copied from a previous report. The checks include fresh optimizations, exact finite examples and audits of saved records. The [machine-readable results](validation.json) give each check’s scope and the versions used.
 
 | File | SHA-256 |
 |---|---|
@@ -24,7 +26,7 @@ Omit `--paper` to check the archive without testing a PDF. Omit `--raw-aemo` for
 
 ## How to read the results
 
-The table and individual status rows below refer to the complete Ubuntu run. The JSON also records the native Windows status for each check.
+The table and status rows below refer to the v1.0.2 Ubuntu run. The JSON also records the v1.0.2 native Windows status, not the v1.0.3 run.
 
 | Evidence | Checks | What was done |
 |---|---:|---|
@@ -57,7 +59,7 @@ To repeat the subset check, copy `base/historical/R56_core/` to a working direct
 
 ## Windows line endings
 
-The Windows 11 run attempted all 43 checks on the same unmodified ZIP. The only failure was `original_36_discharge`, after the solver and exact replay finished. The generated `case_results.jsonl` used CRLF. The exact replay hashed records joined with LF, while the comparator hashed the file bytes.
+The historical v1.0.2 Windows 11 run attempted all 43 checks on the unmodified submission archive. The only failure was `original_36_discharge`, after the solver and exact replay finished. The generated `case_results.jsonl` used CRLF. The exact replay hashed records joined with LF, while the comparator hashed the file bytes.
 
 In a separate copy, replacing only the 36 CRLF endings with LF reproduced the expected digest. All parsed records were identical. Repeating the exact replay and the original comparison on that copy gave 26 feasible and 10 infeasible offers, matching the archived and Ubuntu outcomes. The native run remains recorded as 42 passes and one failure.
 

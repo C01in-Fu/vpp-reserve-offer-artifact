@@ -5,6 +5,7 @@ This repository contains reproduction code, input files, and certificate checks 
 - Download the [v1.0.2 release ZIP](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip) or the [identical ZIP in this repository](vpp-reserve-offer-artifact.zip). Extract either file into a new directory. GitHub’s automatic source archives contain a different directory layout.
 - [Release notes and fingerprints](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) · [Validation report](VALIDATION.md) · [Machine-readable results](validation.json)
 - 📘 **[Read detailed proofs (Theorems 2, 3, 7, and 8)](Proof_Notes.md)**.
+- **Running on Windows 11?** Use the [v1.0.3 compatibility download](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3). No WSL is needed.
 
 ## Start with one offer
 
@@ -73,6 +74,6 @@ python -m pip install -r requirements-full.txt
 python -I -B -X utf8 verify_r85.py --mode full --out ../full-results
 ~~~
 
-Use a new output directory outside the extracted files for each run. For the complete workflow we used Python 3.12 on Ubuntu. See the [Windows note](VALIDATION.md#windows-line-endings) for one comparison affected by CRLF output. For a full run with the public AEMO downloads, add `--raw-aemo`. The [validation report](VALIDATION.md) distinguishes new calculations from checks of stored results. The local outputs are `report.md`, `report.json` and `logs/`.
+Use a new output directory outside the extracted files for each run. Use Python 3.12. The original v1.0.2 archive passed the full suite on Ubuntu under WSL; for native Windows 11, use [v1.0.3](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3), which passed all 43 checks. For a full run with the public AEMO downloads, add `--raw-aemo`. The [validation report](VALIDATION.md) distinguishes new calculations from checks of stored results. The local outputs are `report.md`, `report.json` and `logs/`.
 
-Both ZIP downloads have SHA-256 `7485d3f0f58774d37b7e6efefa181cfabc599fa3e8618f0043a8bdb35039f721`. To verify a separately supplied copy of the original manuscript, add `--paper "path/to/Manuscript.pdf"`. The matching SHA-256 appears in `ARTIFACT_VERSION.md` inside the ZIP. A recompiled or submission-system PDF can differ byte for byte. Omit `--paper` if the original is unavailable.
+Both copies of the original v1.0.2 ZIP have SHA-256 `7485d3f0f58774d37b7e6efefa181cfabc599fa3e8618f0043a8bdb35039f721`. To verify a separately supplied copy of the original manuscript, add `--paper "path/to/Manuscript.pdf"`. The matching SHA-256 appears in `ARTIFACT_VERSION.md` inside the ZIP. A recompiled or submission-system PDF can differ byte for byte. Omit `--paper` if the original is unavailable.

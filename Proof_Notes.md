@@ -3,8 +3,12 @@
 Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Power Plants*. These notes expand four proofs and interpret the dispatch decisions in Section VII-C. The proofs establish the bounds under the stated assumptions. The scripts check individual instances. The submitted manuscript and the [v1.0.2 reproducibility archive](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) remain unchanged.
 
 - [What a rejection core adds](#what-a-rejection-core-adds)
+- [Theorem 1, Section III: one-way dispatch (proof route)](#theorem-1-one-way-dispatch-proof-route)
 - [Theorem 2, Section IV-C: two batteries and arbitrary depth](#theorem-2-two-batteries-and-arbitrary-depth)
 - [Theorem 3, Section IV-D: the sharp three-stage bound](#theorem-3-the-sharp-three-stage-bound)
+- [Theorem 4, Section IV: capacity scaling (proof route)](#theorem-4-capacity-scaling-proof-route)
+- [Theorem 5, Section VI-A: capacity gap under deletion (proof route)](#theorem-5-capacity-gap-under-deletion-proof-route)
+- [Theorem 6, Section VI-B: the heterogeneous two-block test (proof route)](#theorem-6-the-heterogeneous-two-block-test-proof-route)
 - [Theorem 7, Section VI-C: parity witnesses for integer commands](#theorem-7-parity-witnesses-for-two-period-integer-commands)
 - [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
 - 📊 **[Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)**
@@ -30,6 +34,10 @@ In the Section VII-C panel, redispatch keeps $q$ fixed and changes the battery a
 We retain the original observation histories on the selected paths. A rejection core rules out the offer, and removing any one of its paths restores feasibility on the remaining paths of that core. This inclusion-minimality need not imply minimum cardinality or preservation of the exact capacity.
 
 Theorems 2 and 3 determine the largest possible core size under their respective continuous storage models. The sharp bounds are $V_H$ for two batteries over at most $H$ actions and $n^2$ for $n\ge 2$ batteries over three actions. Each construction attains its bound with fixed lossy charging efficiencies and a positive pathwise charging allowance or no cap. Every path in the constructed tree is indispensable. With integer commands, Theorem 7 gives exact maximum sizes for two to six batteries in the two-period model. Theorem 8 identifies precisely when deleting one path raises the guaranteed terminal delivery by one command increment in the symmetric model at a fixed first total.
+
+## Theorem 1: one-way dispatch (proof route)
+
+Start with Lemma 1 in Section III. Along a path, the cumulative request and forced discharge give necessary stock tests for a bid feasible on that path alone. Order the initial stocks once, so the lower-stock battery is the only one allowed to receive charge. Lemma 2 uses doubled units to construct one causal policy for half the bid, keeping track of the stocks and charging budget at each history. In the sharp example, either battery can be called alone at the end. A transfer chosen before that disclosure must support both possibilities, which gives the factor of one half.
 
 ## Theorem 2: two batteries and arbitrary depth
 
@@ -327,6 +335,18 @@ From the extracted v1.0.2 ZIP root, use the Section IV-D entries in `audit_map.m
 | `t3_named_witnesses` | `python -I -S -B -X utf8 extra/theorem3/check_theorem3_witnesses.py` |
 
 The first check replays 27 exact rejections and 1,152 single deletions. The second covers 33 fixtures and 2,352 deletions. The last gives fully named rational examples for two and three batteries.
+
+## Theorem 4: capacity scaling (proof route)
+
+In Section IV, let $m$ be the smaller of the number of leaves and $K_n(H)$. On any set of at most $m$ paths, average the individual policies at $Q_1$, extending each by idling off its path. Each retained history then receives at least the lower-edge request for $Q_1/m$. The repair lemma in Section II makes this average physical. A full-tree rejection would require a core of at most $m$ paths, contradicting these tests. For the reverse bound, the source divides its energy among potential successors before the next source is disclosed; normalizing by accumulated charging factors lets the proof account for the energy reaching each retained terminal path.
+
+## Theorem 5: capacity gap under deletion (proof route)
+
+Use the policies at the common leave-one-out level $A$ (Section VI-A). At shared histories all deletion policies still serve the request; on path $i$'s private suffix, only the policy omitting $i$ can fall short. The weights account for that missing share, and Section II repairs the mixture. With no charging, the initial stocks can serve each private suffix at $A$. An extra policy that idles at shared histories then improves the bound from $1/k$ to $1/(k+1)$. Here $k$ counts retained paths and $G=A-Q_E$ is the capacity gap.
+
+## Theorem 6: the heterogeneous two-block test (proof route)
+
+In Section VI-B, first check that block one can supply $uq$. Then organize the remaining stocks around the per-battery thresholds $e_j$: shifting stock from above one threshold to below another cannot hurt any continuation. If total residual stock is below the combined threshold, each continuation loses the same amount from its threshold baseline $c_i$. If there is surplus, alternative $i$ needs at least $(a_iq-c_i)_+$ on its high-limit battery and can use at most $d_i$ extra. The subset test sums positive deficits, or takes the largest term when none is positive. No subset enumeration is needed for this fixed-bid test.
 
 ## Theorem 7: parity witnesses for two-period integer commands
 

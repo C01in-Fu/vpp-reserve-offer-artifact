@@ -2,10 +2,18 @@
 
 This repository contains reproduction code, input files, and certificate checks for the paper. The manuscript is supplied separately.
 
-- Download the [v1.0.2 release ZIP](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip) or the [identical ZIP in this repository](vpp-reserve-offer-artifact.zip). Extract either file into a new directory. GitHub’s automatic source archives contain a different directory layout.
-- [Release notes and fingerprints](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) · [Validation report](VALIDATION.md) · [Machine-readable results](validation.json)
+## Download the reproducibility package
+
+| Environment | Release attachment |
+| :-- | :-- |
+| Ubuntu or WSL | [Original submission artifact (v1.0.2)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip) |
+| Native Windows 11 | [Windows-compatible artifact (v1.0.3)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.3/vpp-reserve-offer-artifact-v1.0.3.zip) (no WSL required) |
+
+Download the named Release attachment for your environment, not GitHub’s automatic **Source code (zip)** or **Source code (tar.gz)**. Extract it into a new directory.
+
+- [v1.0.2 release notes and checksums](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) · [v1.0.3 release notes and checksums](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3)
+- [Validation guide](VALIDATION.md) · [v1.0.2 machine-readable results](validation.json)
 - 📘 **[Read detailed proofs (Theorems 2, 3, 7, and 8)](Proof_Notes.md)**.
-- **Running on Windows 11?** Use the [v1.0.3 compatibility download](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3). No WSL is needed.
 
 ## Start with one offer
 
@@ -66,14 +74,32 @@ python -B extended/figures/verify_figures.py --figure 2 --out ../figure-2-result
 
 ## Run more checks
 
-Run these commands from the extracted ZIP. The first uses only the Python 3.12 standard library. For the other commands, use a separate Python 3.12 environment.
+Run from the extracted ZIP directory using Python 3.12. On native Windows, use `py -3.12` in place of `python` if needed. Choose a new output directory outside the extracted files for each run.
+
+**Quick checks (standard library only)**
 
 ~~~sh
 python -I -B -X utf8 verify_r85.py --out ../quick-results
-python -m pip install -r requirements-full.txt
-python -I -B -X utf8 verify_r85.py --mode full --out ../full-results
 ~~~
 
-Use a new output directory outside the extracted files for each run. Use Python 3.12. The original v1.0.2 archive passed the full suite on Ubuntu under WSL; for native Windows 11, use [v1.0.3](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3), which passed all 43 checks. For a full run with the public AEMO downloads, add `--raw-aemo`. The [validation report](VALIDATION.md) distinguishes new calculations from checks of stored results. The local outputs are `report.md`, `report.json` and `logs/`.
+**Install dependencies for either full run**
 
-Both copies of the original v1.0.2 ZIP have SHA-256 `7485d3f0f58774d37b7e6efefa181cfabc599fa3e8618f0043a8bdb35039f721`. To verify a separately supplied copy of the original manuscript, add `--paper "path/to/Manuscript.pdf"`. The matching SHA-256 appears in `ARTIFACT_VERSION.md` inside the ZIP. A recompiled or submission-system PDF can differ byte for byte. Omit `--paper` if the original is unavailable.
+~~~sh
+python -m pip install -r requirements-full.txt
+~~~
+
+**Full run with both original AEMO archive reconstructions (43 checks; internet required)**
+
+~~~sh
+python -I -B -X utf8 verify_r85.py --mode full --raw-aemo --out ../full-results
+~~~
+
+**Full run from bundled inputs, without the two AEMO downloads**
+
+~~~sh
+python -I -B -X utf8 verify_r85.py --mode full --out ../full-bundled-results
+~~~
+
+Without `--raw-aemo`, a successful full run reports **41 PASS, 2 NOT_RUN**. The two skipped checks are `raw_willbes1` and `raw_holdout`; the bundled AEMO checks still run. The [validation guide](VALIDATION.md) distinguishes new calculations from checks of stored results. Each run writes `report.md`, `report.json`, and `logs/`.
+
+The v1.0.2 release ZIP and the [mirror in this repository](vpp-reserve-offer-artifact.zip) have SHA-256 `7485d3f0f58774d37b7e6efefa181cfabc599fa3e8618f0043a8bdb35039f721`. To verify a separately supplied copy of the original manuscript, add `--paper "path/to/Manuscript.pdf"`. The matching SHA-256 appears in `ARTIFACT_VERSION.md` inside the ZIP. A recompiled or submission-system PDF can differ byte for byte. Omit `--paper` if the original is unavailable.

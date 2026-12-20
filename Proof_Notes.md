@@ -1,21 +1,25 @@
 # Proof notes: fixed reserve offers for battery fleets
 
-Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Power Plants*. These notes expand selected steps of the manuscript proofs; they do not change any assumption, result, or experiment. The submitted manuscript and the [v1.0.2 reproducibility release](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) are unchanged. The release attachment and its checksums remain the reference for reproducibility. The proofs establish the general bounds under the stated assumptions. The scripts check specific instances; the field records provide operating context but do not show whether the method reduces delivery failures in practice.
+Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Power Plants*. These notes expand four proofs and interpret the dispatch decisions in Section VII-C. The proofs establish the bounds under the stated assumptions. The scripts check individual instances. The submitted manuscript and the [v1.0.2 reproducibility archive](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) remain unchanged.
 
 - [What a rejection core adds](#what-a-rejection-core-adds)
 - [Theorem 2, Section IV-C: two batteries and arbitrary depth](#theorem-2-two-batteries-and-arbitrary-depth)
 - [Theorem 3, Section IV-D: the sharp three-stage bound](#theorem-3-the-sharp-three-stage-bound)
-- [Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)
 - [Theorem 7, Section VI-C: parity witnesses for integer commands](#theorem-7-parity-witnesses-for-two-period-integer-commands)
 - [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
+- [Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)
 
 ## What a rejection core adds
 
-[Exact aggregation](https://doi.org/10.1109/TSG.2022.3179998) characterizes feasible aggregate operation, and [adjustable robust optimization](https://doi.org/10.1287/ijoc.2022.0086) allows decisions to adapt to information as it is revealed. [Essential sets](https://arxiv.org/abs/1910.07672) ask which scenarios determine an optimization result. An exact full-tree solve can already determine whether a given offer can be delivered. Here the offer and observation tree are fixed: which complete paths still rule out that offer when dispatch is reoptimized on the retained tree? The restriction preserves the original observed histories on those paths. A core is inclusion-minimal: removing any one of its paths restores feasibility on the remaining paths of that core. It need not be the smallest core by cardinality or preserve the exact continuous capacity. Theorems 2 and 3 bound the worst-case sizes of these cores under their stated storage assumptions and give matching constructions.
+[Exact aggregation](https://doi.org/10.1109/TSG.2022.3179998) characterizes feasible aggregate operation. [Adjustable robust optimization](https://doi.org/10.1287/ijoc.2022.0086) allows decisions to adapt as information arrives. [Essential sets](https://arxiv.org/abs/1910.07672) identify scenarios that determine an optimization result. For a fixed reserve offer, a full-tree solve decides feasibility. If it rejects the offer, which complete paths suffice to establish that rejection even after dispatch is reoptimized?
+
+We retain the original observation histories on the selected paths. A rejection core rules out the offer, and removing any one of its paths restores feasibility on the remaining paths of that core. This inclusion-minimality need not imply minimum cardinality or preservation of the exact capacity.
+
+Theorems 2 and 3 determine the largest possible core size under their respective continuous storage models. The sharp bounds are $V_H$ for two batteries over at most $H$ actions and $n^2$ for $n\ge 2$ batteries over three actions. Each construction attains its bound with fixed lossy charging efficiencies and a positive pathwise charging allowance or no cap. Every path in the constructed tree is indispensable. With integer commands, Theorem 7 gives exact maximum sizes for two to six batteries in the two-period model. Theorem 8 identifies precisely when deleting one path raises the guaranteed terminal delivery by one command increment in the symmetric model at a fixed first total.
 
 ## Theorem 2: two batteries and arbitrary depth
 
-This note expands the projection, counting, and sharpness arguments for Theorem 2. The result concerns **a fixed bid and a fixed observation tree**. It counts indispensable paths, not the amount of power that must be removed from the bid.
+The proof projects the common power split onto stock constraints, counts the paths supporting those constraints, and constructs a tree attaining the bound. The count measures how many paths a rejection can require. The size of a capacity reduction is a separate question.
 
 ### 1. Statement and model
 
@@ -212,7 +216,7 @@ Compare the first command’s JSON output with `base/historical/sharp/receipt.js
 
 ## Theorem 3: the sharp three-stage bound
 
-This expands Section IV-D. First dispatch the fleet without knowing the continuation. At the second action, learn which unit $k$ can receive charge; at the third, learn which unit $j$ has the large discharge rating. The claim is $K_n(3)=n^2$ for $n\ge2$ and arbitrary fixed $0<r_i<1$, with local charging caps and either no path cap or a prescribed $B>0$. A core rejects the bid but becomes feasible after deleting any one of its leaves. Deletion preserves the histories, action times, and limits of all retained paths.
+For $n\ge2$ and arbitrary fixed $0<r_i<1$, Theorem 3 establishes $K_n(3)=n^2$ with local charging caps and either no path cap or a prescribed $B>0$. In the construction attaining the bound, the first dispatch precedes both disclosures. The second action reveals which unit $k$ can receive charge. The third reveals which unit $j$ has the large discharge rating. Deleting a leaf preserves the histories, action times, and limits of all retained paths.
 
 ### Upper bound: at most two levels of $n$ choices
 
@@ -288,7 +292,7 @@ These are one first dispatch for the entire retained tree and one second dispatc
 
 Every single deletion therefore passes, and every smaller restriction inherits a feasible policy. Together with full-tree rejection, this proves that the constructed tree is a core of size $n^2$. The count concerns how many paths a fixed-bid rejection can require, not the size of any capacity loss.
 
-**Dispatch implication.** In this construction the charge decision must be made before the final delivery unit is known. A charging decision that depends on the identity of that final unit is not implementable at the second action.
+**Dispatch implication.** When the controller chooses how much to charge the revealed receiver, it must still cover every possible delivery unit. The construction requires all $n^2$ receiver–target pairs to rule out the offer.
 
 ### How this relates to the experiments
 
@@ -309,20 +313,6 @@ From the extracted v1.0.2 ZIP root, use the Section IV-D entries in `audit_map.m
 | `t3_named_witnesses` | `python -I -S -B -X utf8 extra/theorem3/check_theorem3_witnesses.py` |
 
 The first check replays 27 exact rejections and 1,152 single deletions. The second covers 33 fixtures and 2,352 deletions. The last gives fully named rational examples for two and three batteries.
-
-## Redispatch or reassess the offer? (Section VII-C)
-
-When a proposed dispatch fails, should the operator change the dispatch or reconsider the reserve offer? To tell, first check whether the proposed first dispatch can be extended to the full library. If it cannot, allow a different first dispatch but keep the offer fixed. In 50 of the 108 synthetic scenario libraries, the first dispatch selected on the reduced library had no feasible continuation across the full library. In 31 of those cases, a different allocation across the batteries kept the offered capacity feasible. In the other 19, no policy using only the information available at each decision could deliver that capacity on the modeled tree.
-
-This distinction helps an operator avoid cutting a deliverable offer or committing to one that cannot be met under the modeled conditions. Rejection calls for reassessing the offer; it does not say how much capacity to cut. The replay illustrates the decision at the aggregate delivery point. It does not certify feeder security or measure reductions in delivery failures at real sites. See Table I and the `r54_frozen` entry in the ZIP’s `audit_map.md` for the archived panel results.
-
-### A small capacity gap can change the offer step
-
-In the separate two-period, discharge-only replay in Section VII-C, six paths suffice to reject a 1,800 kW offer from a 20-battery fleet; nine are necessary and sufficient to preserve its exact continuous ceiling. The ceiling is $17367599/9650$ kW, just 0.249 kW (about 0.014%) below the offer. On the study’s 25 kW offer grid, the highest feasible offer is 1,775 kW. That is a difference of one offer step, not a 25 kW physical shortfall. This synthetic example shows what can happen near a grid threshold; it does not establish how often this occurs in service. The released ZIP verifies the case with `extra/sixnine/check_sixnine.py`.
-
-### What the timing comparison measures
-
-On the 96-path libraries in Table I, the full-tree solve took 156 ms at the median and 380 ms at the 95th percentile. The repair procedure with full scans took 57 and 376 ms, respectively. These are timings for the two dispatch workflows, not for extracting or independently checking a certificate. The full-tree solve decides feasibility. After a rejection, a core identifies which complete paths already suffice to rule out the offer together, even when dispatch is reoptimized. That is useful for diagnosing the rejection even when the full solve is already fast enough.
 
 ## Theorem 7: parity witnesses for two-period integer commands
 
@@ -377,7 +367,7 @@ python -I -S -B -X utf8 supplement/check_parity_count.py
 
 The first command checks 98 first vectors, 41 single deletions, and 508 retained-path witnesses. The second is a separate counting check, not a separate `audit_map.md` entry.
 
-**Dispatch implication.** In this two-period model, the common first dispatch must lie on the device command grid and still admit a continuation on every path. A feasible continuous solution alone does not establish that an implementable integer dispatch exists.
+**Dispatch implication.** The shared first dispatch must lie on the device command grid and admit a continuation on every retained path. A continuous feasibility check alone cannot certify an implementable integer command.
 
 ## Theorem 8: a one-tick deletion effect at a fixed first total
 
@@ -401,7 +391,7 @@ Thus $r\ge\ell$. For $e\ge2$, the last fraction is strictly larger than $e-1$, s
 
 **Worked example.** With $n=4$, $m=2$, $J=2$ and $g=2$, the extra stock totals $6=4\cdot1+2$, so $r=\ell=2$. The full guarantee is $10$ ticks. If the pair $\{1,2\}$ is omitted, use $z=(1,1,2,2)$, or $x=(1,1,0,0)$. Every retained pair has extra sum at least $3$. Thus the guarantee becomes $11$; permuting the coordinates handles any omitted pair.
 
-**Dispatch implication.** With the first-period total and the command grid unchanged, dropping one availability pattern can make the reduced library overstate the full-library terminal guarantee by one tick in this symmetric model. That extra tick is not a gain from finer control.
+**Dispatch implication.** At the same first-period total and command resolution, omitting one availability pattern overstates the terminal guarantee by exactly one tick when $r=\ell$ and by zero otherwise.
 
 This is a terminal guarantee at **fixed** $g$, not a general offer-capacity formula. The plant example following Theorem 8 imposes its own tracking band and also optimizes over $g$. In the release ZIP, the row for Section VI-D in `audit_map.md` points to `extra/check_bounded.py` for the finite checks.
 
@@ -410,3 +400,21 @@ For the §VI-D entry `integer_plant_bounded` (including the command decisions in
 ```sh
 python -I -S -B -X utf8 extra/check_bounded.py
 ```
+
+## Redispatch or reassess the offer? (Section VII-C)
+
+If a proposed first dispatch fails on the full library, the operator can keep the offer fixed and reoptimize the allocation across batteries. In the primary synthetic experiment (Table I, 25 kW bid grid), fast-forward selection retained 24 of 96 paths per library. Its first dispatch failed the full-library check in 50 of 108 cases. Reallocation at the original offer restored feasibility in 31 of those 50 cases. In the remaining 19, no dispatch policy respecting the observation histories could deliver the offer on the full library.
+
+In seven of these 19 cases, every pair of paths admitted the original offer even though the full library rejected it. On the 25 kW bid grid, the highest feasible full-library offer was one step below the original offer in five of the seven cases and two steps below it in the other two.
+
+Pairwise checks allow different first dispatches for different pairs. The operator must choose one first dispatch for the entire library. A rejection core identifies paths whose requirements make that choice impossible at the proposed offer. To certify the highest feasible grid offer, a feasible policy at that level and a rejection of the next level suffice.
+
+The seven-case breakdown summarizes the original synthetic panel. It measures changes in offer levels, not observed delivery shortfalls. For Table I, see `r54_frozen` in `audit_map.md`. To reproduce the breakdown, match the `ffs` rows at `lot_kw=25` in `terminal_gap_audit.csv` (inside `base/historical/R54_scale_review.zip`) to `base/historical/R56_core/core_results.csv` by fleet size, seed, family and original offer. Select `failing_pairs=0` and round `full_cap_kw` down to the nearest 25 kW.
+
+### A small capacity gap can change the offer step
+
+A separate two-period, discharge-only replay in Section VII-C illustrates the evidence needed for three decisions. In a 20-battery library, six paths suffice to reject 1,800 kW. Those six paths, together with a full-library dispatch at 1,775 kW, establish the highest feasible offer on the 25 kW grid. Preserving the exact continuous capacity requires nine paths. The continuous ceiling is $17367599/9650$ kW, only 0.249 kW (about 0.014%) below the original offer. Crossing the grid threshold changes the offer by one step without implying a 25 kW physical shortfall. The released ZIP verifies this synthetic case with `extra/sixnine/check_sixnine.py`.
+
+### What the timing comparison measures
+
+Across the 96-path libraries in Table I, the full-tree solve took 156 ms at the median and 380 ms at the 95th percentile. Repair with full scans took 57 and 376 ms, respectively. The lower median for repair did not translate into a comparable reduction at the 95th percentile. These timings measure dispatch workflows. They provide no estimate of the cost of extracting or independently verifying a certificate. The experiments concern aggregate delivery. They do not establish feeder feasibility or reductions in delivery failures at operating sites.

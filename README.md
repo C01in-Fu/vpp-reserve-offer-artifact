@@ -2,7 +2,7 @@
 
 This repository contains reproduction code, input files, and certificate checks for the paper. The manuscript is supplied separately.
 
-- [Download the reproducibility ZIP (v1.0.2)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip). Use this attachment, not GitHub’s generated source archive.
+- [Download the reproducibility ZIP (v1.0.2)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip). For the submitted manuscript, use this release asset and its `ARTIFACT_VERSION.md`. The ZIP in the repository root and `validation.json` refer to an earlier manuscript fingerprint.
 - [Release notes and fingerprints](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2).
 - [Read detailed proofs (Theorems 2, 3, 7, and 8)](Proof_Notes.md).
 

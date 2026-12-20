@@ -4,7 +4,7 @@ This repository contains reproduction code, input files, and certificate checks 
 
 - Download the [v1.0.2 release ZIP](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip) or the [identical ZIP in this repository](vpp-reserve-offer-artifact.zip). Extract either file into a new directory. GitHub’s automatic source archives contain a different directory layout.
 - [Release notes and fingerprints](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) · [Validation report](VALIDATION.md) · [Machine-readable results](validation.json)
-- [Read detailed proofs (Theorems 2, 3, 7, and 8)](Proof_Notes.md).
+- 📘 **[Read detailed proofs (Theorems 2, 3, 7, and 8)](Proof_Notes.md)**.
 
 ## Start with one offer
 

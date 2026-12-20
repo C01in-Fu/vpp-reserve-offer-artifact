@@ -4,14 +4,16 @@ Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Powe
 
 - [What a rejection core adds](#what-a-rejection-core-adds)
 - [Theorem 1, Section III: one-way dispatch (proof route)](#theorem-1-one-way-dispatch-proof-route)
-- 📘 [Theorem 2, Section IV-C: two batteries and arbitrary depth](#theorem-2-two-batteries-and-arbitrary-depth)
-- 📘 [Theorem 3, Section IV-D: the sharp three-stage bound](#theorem-3-the-sharp-three-stage-bound)
+- 🧮 [Theorem 2, Section IV-C: two batteries and arbitrary depth](#theorem-2-two-batteries-and-arbitrary-depth)
+- 🧮 [Theorem 3, Section IV-D: the sharp three-stage bound](#theorem-3-the-sharp-three-stage-bound)
 - [Theorem 4, Section IV: capacity scaling (proof route)](#theorem-4-capacity-scaling-proof-route)
 - [Theorem 5, Section VI-A: capacity gap under deletion (proof route)](#theorem-5-capacity-gap-under-deletion-proof-route)
 - [Theorem 6, Section VI-B: the heterogeneous two-block test (proof route)](#theorem-6-the-heterogeneous-two-block-test-proof-route)
-- 📘 [Theorem 7, Section VI-C: parity witnesses for integer commands](#theorem-7-parity-witnesses-for-two-period-integer-commands)
-- 📘 [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
+- 🧮 [Theorem 7, Section VI-C: parity witnesses for integer commands](#theorem-7-parity-witnesses-for-two-period-integer-commands)
+- 🧮 [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
 - 📊 **[Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)**
+
+🧮 **Full proof.** Unmarked theorem entries are short proof routes.
 
 ## Notation at a glance
 

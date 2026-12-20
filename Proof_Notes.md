@@ -9,6 +9,20 @@ Companion to *Certifying Fixed Reserve Offers for Battery Fleets in Virtual Powe
 - [Theorem 8, Section VI-D: one-tick deletion effect](#theorem-8-a-one-tick-deletion-effect-at-a-fixed-first-total)
 - 📊 **[Redispatch or reassess the offer? (Section VII-C)](#redispatch-or-reassess-the-offer-section-vii-c)**
 
+## Notation at a glance
+
+| Symbols | Meaning |
+| --- | --- |
+| $n$, $H$, $v$, $E$ | Number of batteries, maximum number of actions on a path (including the terminal action), observed-history node, and set of retained paths. |
+| $q$, $Q_E$, $Q$ | Fixed reserve offer, largest feasible offer after reoptimizing on $E$ with the original histories and initial state, and largest feasible offer on the full tree, respectively. |
+| $p_i$, $x_i$, $x_i^+$ (continuous model) | Battery $i$'s signed energy exchange (MWh, positive for discharge) and its deliverable energy before and after the action. |
+| $U_i$, $r_i$, $B$, $b$ (continuous model) | Stock ceiling, charging efficiency, initial cumulative charging allowance per path, and its remaining balance. |
+| $g=a_vq$ (continuous model) | Lower edge of the net export band at node $v$, in MWh. The continuous proofs can take the net export to equal this lower edge. |
+| $V_H$, $K_n(H)$ | Theorem 2's sharp two-battery bound and the maximum core size for $n$ batteries at height at most $H$. Theorem 3 gives $K_n(3)=n^2$. Both count paths, not capacity. |
+| $x_i$, $g$ (Theorems 7–8) | Battery $i$'s shared first-period discharge and the fleet's first-period discharge total $g=\sum_i x_i$, in whole command ticks. Theorem 8 fixes $g$. |
+
+In the Section VII-C panel, redispatch keeps $q$ fixed and changes the battery allocation. Reassessing the offer instead changes $q$. The panel's 25 kW offer grid is separate from the device-command grid in Theorems 7–8.
+
 ## What a rejection core adds
 
 [Exact aggregation](https://doi.org/10.1109/TSG.2022.3179998) characterizes feasible aggregate operation. [Adjustable robust optimization](https://doi.org/10.1287/ijoc.2022.0086) allows decisions to adapt as information arrives. [Essential sets](https://arxiv.org/abs/1910.07672) identify scenarios that determine an optimization result. For a fixed reserve offer, a full-tree solve decides feasibility. If it rejects the offer, which complete paths suffice to establish that rejection even after dispatch is reoptimized?

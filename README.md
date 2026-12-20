@@ -2,8 +2,8 @@
 
 This repository contains reproduction code, input files, and certificate checks for the paper. The manuscript is supplied separately.
 
-- [Download the reproducibility ZIP (v1.0.2)](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip). For the submitted manuscript, use this release asset and its `ARTIFACT_VERSION.md`. The ZIP in the repository root and `validation.json` refer to an earlier manuscript fingerprint.
-- [Release notes and fingerprints](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2).
+- Download the [v1.0.2 release ZIP](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/download/v1.0.2/vpp-reserve-offer-artifact.zip) or the [identical ZIP in this repository](vpp-reserve-offer-artifact.zip). Extract either file into a new directory. GitHub’s automatic source archives contain a different directory layout.
+- [Release notes and fingerprints](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2) · [Validation report](VALIDATION.md) · [Machine-readable results](validation.json)
 - [Read detailed proofs (Theorems 2, 3, 7, and 8)](Proof_Notes.md).
 
 ## Start with one offer
@@ -55,13 +55,14 @@ Both leads (6 hours and 1 hour) return 0/492 on the bundled extracts; the screen
 
 ## Run more checks
 
+Run these commands from the extracted ZIP. The first uses only the Python 3.12 standard library. For the other commands, use a separate Python 3.12 environment.
+
 ~~~sh
 python -I -B -X utf8 verify_r85.py --out ../quick-results
 python -m pip install -r requirements-full.txt
 python -I -B -X utf8 verify_r85.py --mode full --out ../full-results
 ~~~
 
-The first command uses only the standard library. For the second and third commands, use an isolated Python 3.12 environment. Add `--raw-aemo` and a new output directory to reconstruct the extracts from the public AEMO archives. That option needs network access. Results are written to `report.md`, `report.json`, and `logs/`. The ZIP's `audit_map.md` maps the paper's results to check IDs and inputs.
+Use a new output directory outside the extracted files for each run. For the complete workflow we used Python 3.12 on Ubuntu. See the [Windows note](VALIDATION.md#windows-line-endings) for one comparison affected by CRLF output. For a full run with the public AEMO downloads, add `--raw-aemo`. The [validation report](VALIDATION.md) distinguishes new calculations from checks of stored results. The local outputs are `report.md`, `report.json` and `logs/`.
 
-Released ZIP SHA-256: `7485d3f0f58774d37b7e6efefa181cfabc599fa3e8618f0043a8bdb35039f721`. The archive also records the fingerprint of the matching manuscript PDF; pass `--paper <path>` to check a separately supplied copy.
-
+Both ZIP downloads have SHA-256 `7485d3f0f58774d37b7e6efefa181cfabc599fa3e8618f0043a8bdb35039f721`. To verify a separately supplied copy of the original manuscript, add `--paper "path/to/Manuscript.pdf"`. The matching SHA-256 appears in `ARTIFACT_VERSION.md` inside the ZIP. A recompiled or submission-system PDF can differ byte for byte. Omit `--paper` if the original is unavailable.

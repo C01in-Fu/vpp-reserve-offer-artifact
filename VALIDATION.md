@@ -2,7 +2,7 @@
 
 **20 December 2026 · [v1.0.2](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.2)**
 
-**Native Windows 11 (v1.0.3):** All 43 checks passed in a fresh full run with the original manuscript and both public AEMO reconstructions. Use the [compatibility release](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3). The update affects only the line-ending comparison for freshly generated results; it does not change archived experiment inputs, results, or certificates.
+**Native Windows 11 (v1.0.3):** All 43 checks passed in a fresh full run with the original manuscript and both public AEMO reconstructions. Use the [compatibility release](https://github.com/C01in-Fu/vpp-reserve-offer-artifact/releases/tag/v1.0.3). The update affects only the line-ending comparison for freshly generated results; it does not change archived experiment inputs, results, or certificates. See the [Windows v1.0.3 validation report (JSON)](validation-windows-v1.0.3.json).
 
 **Original submission archive (v1.0.2):** All 43 checks ran and passed under Ubuntu 24.04 on WSL with the original manuscript supplied. On native Windows, 42 passed and one comparison stopped at a line-ending check. The [Windows note](#windows-line-endings) records the unmodified result and the separate diagnostic. No pass status was copied from a previous report. The checks include fresh optimizations, exact finite examples and audits of saved records. The [machine-readable results](validation.json) give each check’s scope and the versions used.
 
